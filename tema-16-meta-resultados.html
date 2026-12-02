@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#123e30" name="theme-color"/>
+<meta content="Terminar, comentar y aprender · Curso de iniciación a la regularidad del Club Astur Classic." name="description"/>
+<title>Tema 16 · Terminar, comentar y aprender | Astur Classic</title>
+<style>
+:root{--forest:#0a503d;--forest2:#0d6b4d;--ink:#182923;--muted:#4e655c;--bg:#f1f5f0;--paper:#fff;--line:#d5e2d8;--soft:#eaf3ec;--gold:#e9bb62;--danger:#ad3438;--ok:#0b764d;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,input{font:inherit}
+button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eda942;outline-offset:3px}
+a{color:var(--forest)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.045em}h2{font-size:clamp(1.45rem,3.5vw,2.15rem);line-height:1.2;letter-spacing:-.025em;margin-bottom:12px}h3{font-size:1.1rem;margin-bottom:6px}
+p+p{margin-top:10px}small{font-size:.82rem}strong{font-weight:750}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;z-index:100;background:white;padding:12px}
+.hero{background:linear-gradient(110deg,#05281f,#0a563f 75%);color:white;padding:34px 20px 31px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:-90px;right:-100px;width:400px;height:400px;border:40px solid #ffffff0b;border-radius:50%;pointer-events:none}
+.hero-inner{max-width:1150px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-weight:800;letter-spacing:.13em;font-size:.73rem;text-transform:uppercase;color:#bce9cb}
+.hero p{max-width:690px;margin-top:13px;color:#d5eee0;font-size:1.02rem}
+.hero-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid #ffffff66;color:white;border-radius:100px;padding:5px 12px;font-size:.78rem;font-weight:700}
+.primary,.outline,.ghost{border:0;border-radius:10px;padding:11px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:#08734e;color:white}.primary:hover{background:#065c3f}
+.primary.light{background:#f5fff8;color:#0a563f}.primary.light:hover{background:#e0f5e8}
+.outline{background:#fff;border:1px solid #a9caba;color:var(--forest)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+nav{position:sticky;top:0;background:#fffefdeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+.nav-inner{max-width:1150px;padding:8px 16px;margin:auto;display:flex;gap:8px;overflow-x:auto}
+.nav-btn{white-space:nowrap;background:transparent;color:#466357;border:0;border-radius:8px;padding:9px 12px;font-size:.88rem;font-weight:700}
+.nav-btn[aria-current="page"]{background:var(--forest);color:white}
+main{max-width:1150px;margin:auto;padding:25px 16px 65px}
+.section{display:none;animation:fade .2s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.panel,.note,.exercise{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,3vw,28px);margin:15px 0}
+.panel.lead{border-top:5px solid #179464}
+.kicker{font-size:.73rem;color:var(--forest2);letter-spacing:.10em;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.lead-text{font-size:1.11rem;max-width:800px}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{background:var(--soft);padding:16px;border-radius:12px}
+.stat span{display:block;color:var(--muted);font-size:.82rem}.stat b{display:block;font-size:1.48rem;color:var(--forest);line-height:1.3}
+.callout{background:#e8f4eb;border-left:4px solid #0a794f;padding:15px 17px;border-radius:8px;margin:16px 0}
+.warn{background:#fff7e8;border-left:4px solid #d99a30;padding:15px 17px;border-radius:8px;margin:16px 0}
+.step{display:flex;align-items:flex-start;gap:13px;padding:14px 0}
+.step+.step{border-top:1px solid var(--line)}
+.number{min-width:30px;height:30px;background:var(--forest);border-radius:50%;display:flex;justify-content:center;align-items:center;color:white;font-weight:800}
+.figure{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.figure img{display:block;width:100%;height:auto;border-radius:5px}
+figcaption{font-size:.78rem;color:var(--muted);padding:9px 2px 0}
+.image-button{border:0;background:transparent;text-align:left;padding:0;width:100%}
+.image-button:focus-visible{outline:3px solid #eda942}
+input[type="number"],input[type="text"],input[type="time"]{border:1px solid #afc5b7;background:white;border-radius:9px;min-height:44px;padding:9px 11px;width:100%;color:var(--ink)}
+label{font-weight:700;display:block;margin-bottom:5px;font-size:.9rem}
+label span{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
+.form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.form-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big-formula{text-align:center;background:var(--forest);color:white;padding:19px;border-radius:12px;font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;margin:16px 0}
+.mini{font-size:.83rem;color:var(--muted)}
+.result{background:#f1f8f1;border:1px solid #c3dfcb;border-radius:12px;padding:16px;margin-top:12px}
+.result strong{color:#096443}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:650}
+.feedback:empty{display:none}
+.feedback.good{background:#e2f3e9;color:#0d5838}
+.feedback.bad{background:#fff0ed;color:#90312a}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dce7df;text-align:left;padding:11px 8px}
+th{color:var(--forest);background:#ecf5ee;font-size:.85rem}
+tbody tr:nth-child(even){background:#fafcf9}
+.table-scroll{overflow-x:auto}
+td input{min-width:90px;width:110px!important}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.timeline{display:flex;gap:5px;margin-top:16px;flex-wrap:wrap}
+.timeline-item{flex:1;min-width:130px;border:1px solid #c7dbce;border-radius:10px;background:#f9fcf8;padding:12px}
+.timeline-item span{display:block;font-size:.74rem;color:var(--muted)}.timeline-item strong{font-size:1.04rem}
+.inline-math{font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
+.km{font-variant-numeric:tabular-nums}
+.carnet-img{max-width:380px;margin:0 auto}.carnet-img img{width:100%}
+.details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+summary{font-weight:750;cursor:pointer}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #d9e5dc;border-radius:11px;padding:12px;margin:9px 0;cursor:pointer}
+.quiz-option:hover{border-color:#8fc0a5}
+.quiz-option input{accent-color:var(--forest);margin-top:5px;min-width:17px;min-height:17px}
+.progress-rail{height:10px;background:#d9e7dc;border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:#168c5c;width:0%;transition:width .25s}
+.topic-chip{display:inline-flex;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#e8f3ed;color:var(--forest);padding:5px 10px;border-radius:100px}
+.question-box{margin:20px 0 8px}
+.question-box h3{font-size:1.15rem;line-height:1.35}
+.progress-info{display:flex;justify-content:space-between;gap:15px;margin-bottom:7px;font-size:.82rem;color:var(--muted)}
+.footnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px}
+footer{max-width:1150px;margin:0 auto;padding:0 16px 40px;color:#61766a;font-size:.79rem}
+#modal{border:0;border-radius:12px;padding:14px;max-width:min(96vw,1050px);max-height:90vh;box-shadow:0 25px 100px #091a12b0}
+#modal::backdrop{background:#001b13c9}#modal img{max-width:100%;max-height:75vh;object-fit:contain}#modal button{margin-bottom:8px}
+.hidden{display:none!important}
+@media(max-width:760px){.grid2,.grid3,.form-row,.form-row.two{grid-template-columns:1fr}.hero{padding:25px 17px}.nav-inner{padding:7px}.nav-btn{padding:8px 10px}.panel,.exercise{padding:16px}.table-scroll td input{min-width:75px;width:88px!important}th,td{padding:9px 5px}}
+@media print{nav,.hero-tools,.form-actions,.footnav,.quiz-option,.no-print{display:none!important}main{padding:0}.section{display:block!important;break-before:page}.panel{box-shadow:none;border:1px solid #ddd}.hero{color:#111;background:#fff;padding:10px 0}.hero p,.eyebrow{color:#333}body{background:white}button{display:none}}
+
+ 
+/* Curso integrado: misma cabecera que la portada y una unidad con navegación interna */
+.course-top{border-bottom:1px solid #dae7dc;background:#fff}
+.course-top-inner{max-width:1150px;min-height:70px;padding:9px 18px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.course-brand{text-decoration:none;color:#193c2b;display:flex;align-items:center;gap:11px}
+.course-brand img{width:44px;height:44px;object-fit:contain}
+.course-brand strong{display:block;font-size:.83rem;letter-spacing:.02em;line-height:1.2}
+.course-brand small{display:block;color:#60786b;font-size:.69rem;letter-spacing:.10em;text-transform:uppercase;font-weight:800}
+.back-to-course{text-decoration:none;color:#165b43;font-size:.86rem;font-weight:800;padding:10px 12px;border:1px solid #cee0d3;border-radius:9px}
+.back-to-course:hover{background:#eff6ef}
+.hero{padding:25px 20px 23px;background:linear-gradient(115deg,#0d392d,#165b43)}
+.hero::after{width:300px;height:300px}
+.hero h1{font-size:clamp(1.75rem,3.5vw,2.5rem);letter-spacing:-.036em}
+.hero p{font-size:.94rem;max-width:800px;margin-top:7px}
+.hero-tools{margin-top:17px}
+.hero-tools .pill{background:transparent}
+.nav-inner{max-width:1150px}
+main{max-width:1110px}
+@media(max-width:600px){.course-top-inner{padding:9px 15px}.course-brand strong{font-size:.72rem}.course-brand img{width:39px;height:39px}.back-to-course{font-size:.74rem;padding:7px 9px}.hero{padding:23px 16px}.hero h1{font-size:1.85rem}.hero-tools .pill:nth-child(2){display:none}}
+
+
+/* Lecciones del Bloque 1 — componentes pedagógicos añadidos al mismo diseño de navegación */
+html{scroll-padding-top:80px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.eyebrow{color:var(--forest2)}
+.panel h2{margin-bottom:15px}
+.panel h3{margin-top:16px}
+.panel p{margin-bottom:13px}
+.panel p:last-child{margin-bottom:0}
+.panel.lead{border-top:5px solid #179464}
+.panel .lead-text{margin:0 0 18px}
+.panel .lead{font-size:1.11rem;line-height:1.65}
+.g2,.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{border:1px solid #d6e6db;background:#edf5ef;border-radius:12px;padding:17px}
+.tile strong{display:block;font-size:1.04rem;color:#164b37;margin-bottom:4px}
+.tile small{font-size:.85rem;color:var(--muted);display:block}
+.note{background:#e8f4eb;border-left:4px solid #0a794f;border-radius:8px;padding:15px 17px;margin:17px 0}
+.note.warn{background:#fff7e8;border-left-color:#d99a30}
+.demo{background:#f2f8f3;border:1px solid #cde0d0;border-radius:12px;padding:20px;margin:18px 0}
+.controlrow{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.controlrow input[type=range]{width:min(100%,370px);accent-color:#0b744e;flex:1}
+.controlrow label{margin:0}
+.readout{font-size:1.07rem;font-variant-numeric:tabular-nums;font-weight:780;color:var(--forest);background:#fff;border:1px solid #cfe0d3;padding:9px 13px;border-radius:10px}
+.small{color:var(--muted);font-size:.86rem}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px;margin:18px 0}
+.flow .node{flex:1;min-width:110px;background:#f0f6f0;border:1px solid #d6e5d8;border-radius:10px;padding:12px;text-align:center;font-weight:780}
+.flow .arrow{align-self:center;color:var(--forest);font-weight:800}
+.tablewrap{overflow-x:auto;margin:18px 0}
+.tablewrap table{min-width:420px}
+.figure svg{display:block;width:100%;height:auto;max-height:300px}
+.figure{margin:18px 0}
+.tips{padding-left:23px}.tips li{padding-bottom:8px}
+.tipline{font-weight:800;color:var(--forest);margin:15px 0}
+.tag{display:inline-block;padding:4px 10px;border-radius:40px;background:#e4f3e9;color:var(--forest);font-size:.78rem;font-weight:800}
+.btn{border:0;display:inline-flex;align-items:center;justify-content:center;background:var(--forest);color:white;text-decoration:none;padding:11px 15px;border-radius:9px;font-weight:750;cursor:pointer}
+.btn.alt{background:#fff;color:var(--forest);border:1px solid #b8d5c2}
+.quiz .answer{display:block;border:1px solid #d2e2d7;border-radius:10px;background:white;padding:13px;margin:9px 0;cursor:pointer}
+.quiz .answer:has(input:checked){background:#e7f4ea;border-color:#107147}
+.quiz .answer input{accent-color:var(--forest);margin-right:10px;vertical-align:middle}
+.quiz-actions{display:flex;gap:12px;justify-content:space-between;margin-top:19px}
+.quiz-feedback{background:#edf6ee;border-radius:10px;padding:14px;margin-top:16px}
+.quiz-feedback:empty{display:none}
+.progress{height:9px;border-radius:99px;background:#d6e7dc;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:#168c5c;width:0;transition:width .2s}
+.nextbox{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:16px 0}
+.course-crumb{color:#c3e5d0;font-size:.74rem;font-weight:770;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.lesson-nav{position:sticky;top:0}
+.lesson-nav .nav-inner{scrollbar-width:thin}
+.lesson-nav .nav-btn{cursor:pointer}
+.hero .hero-inner{max-width:1110px}
+.hero h1{max-width:750px}
+.hero .hero-tools{margin-top:14px}
+.topic-end{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+.mini-hint{color:var(--muted);font-size:.87rem}
+.panel .section-title{margin:0}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}.flow .arrow{display:none}.controlrow{display:block}.controlrow input[type=range]{width:100%;margin:10px 0}.readout{display:inline-block}}
+@media(max-width:500px){.course-brand img{width:39px;height:39px}.course-top-inner{gap:8px}.back-to-course{white-space:nowrap;padding:8px;font-size:.72rem}.hero h1{font-size:1.85rem}}
+
+
+/* Bloque 2: componentes pedagógicos coherentes con el módulo aprobado. */
+.micro-caption{font-size:.79rem;color:var(--muted);margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.chips span{border:1px solid #cee1d4;background:#eff7f0;color:#1b593d;border-radius:25px;font-size:.82rem;font-weight:750;padding:5px 11px}
+.checklist{display:grid;gap:8px;margin:16px 0}
+.checklist label{display:flex;align-items:flex-start;gap:12px;background:#f7faf7;border:1px solid #d6e6d9;border-radius:10px;padding:12px;margin:0;cursor:pointer;font-size:.95rem}
+.checklist input{width:18px;height:18px;accent-color:var(--forest);flex:none;margin-top:3px}
+.checklist .txt{flex:1}
+.checklist .txt small{display:block;font-weight:450;color:var(--muted);font-size:.8rem}
+.checklist label:has(input:checked){background:#e8f4ec;border-color:#8fc0a4}
+.explain-card{padding:15px;background:#edf6ee;border:1px solid #d3e6d8;border-radius:11px;margin:13px 0}
+.explain-card h3{margin:0 0 5px}
+.lesson-table th,.lesson-table td{font-variant-numeric:tabular-nums}
+.lesson-table tbody tr.focus{background:#dff0e4;font-weight:800}
+.lesson-table tr td:nth-child(n+2){white-space:nowrap}
+.simple-steps{counter-reset:num}
+.simple-steps>div{display:flex;gap:13px;align-items:flex-start;border-top:1px solid #dce8df;padding:15px 0}
+.simple-steps>div:first-child{border-top:0}
+.simple-steps .dot{display:grid;place-items:center;flex:none;width:32px;height:32px;background:#0b694a;color:white;border-radius:50%;font-size:.86rem;font-weight:800}
+.scenario{padding:18px;border-radius:13px;border:1px solid #d4e4d7;background:#f6faf6;margin:18px 0}
+.scenario .choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid #c7d9cc;border-radius:9px;padding:12px 14px;margin:8px 0;color:#1f4a36;font-weight:700}
+.scenario .choice:hover{border-color:#19774e;background:#f1f8f1}
+.scenario .choice[aria-pressed="true"]{border-color:#0b7751;background:#e5f3e8}
+.fine{font-size:.9rem;color:#456054}
+.demo select,.demo input[type="number"]{max-width:240px}
+.demo input[type=range]{accent-color:var(--forest)}
+#quizArea h3{margin-top:11px}
+@media(max-width:560px){.lesson-table th,.lesson-table td{padding:9px 5px;font-size:.8rem}.hero-tools{flex-direction:column;align-items:stretch}.hero-tools .primary{width:fit-content}}
+
+
+
+/* Material didáctico: prácticas y representaciones sencillas */
+.explain-card{background:#f0f7f1;border:1px solid #d2e6d7;border-radius:12px;padding:16px;margin:17px 0}
+.micro-caption{font-size:.8rem;color:var(--muted)}
+.choice{border:1px solid #c8ded0;background:white;color:var(--ink);display:block;width:100%;text-align:left;border-radius:10px;padding:13px 14px;margin:9px 0;font-weight:600}
+.choice[aria-pressed="true"]{background:#e4f3e9;border-color:#0b774d}
+.choice:hover{border-color:#08804e}
+.field-card{border:1px solid #d0e2d4;padding:15px;border-radius:12px;background:#f8fbf8}
+.field-card label{display:block;font-weight:750;font-size:.85rem;margin-bottom:5px}
+.field-card input,.field-card select{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid #abc4b3;background:white}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.field-row.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.steps-line span{background:#ecf6ee;border:1px solid #b8d8c2;border-radius:10px;padding:11px 13px;font-weight:750}
+.steps-line b{color:var(--forest)}
+.dashbox{border:1px solid #cde1d3;border-radius:13px;background:#f7faf7;padding:18px;margin:16px 0}
+.dashbox .dashlabel{font-size:.72rem;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.big-readout{font-variant-numeric:tabular-nums;font-weight:850;font-size:clamp(1.5rem,4vw,2.3rem);color:var(--forest)}
+.big-small{font-size:.87rem;color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums;font-weight:800}
+.warn-inline{color:#8a5121;font-weight:750}
+.checks{display:grid;gap:9px;margin:16px 0}.checks label{font-weight:600;display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid #d5e5d9;background:#fff;border-radius:9px}
+.checks input{accent-color:var(--forest);width:18px;height:18px;margin-top:4px}
+.result-panel{padding:14px;background:#eff8f1;border-radius:10px;border:1px solid #c8e1ce;margin-top:12px}
+.quiz-question{padding:17px 0;border-bottom:1px solid var(--line)}
+.quiz-question h3{margin:0 0 9px;font-size:1.05rem}
+.quiz-question label{display:flex;gap:10px;align-items:flex-start;font-weight:500;border-radius:9px;border:1px solid #dae7dd;padding:10px;margin:8px 0;cursor:pointer;background:white}
+.quiz-question input{width:18px;height:18px;accent-color:var(--forest);margin-top:4px}
+.quiz-question .correct{background:#e1f4e9;border-color:#69a984}
+.quiz-question .wrong{background:#fff2ec;border-color:#dda890}
+.quiz-explain{font-size:.88rem;color:var(--ink);background:#f4f8f4;padding:10px;border-radius:8px;margin-top:8px}
+.quiz-toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0}
+.progress-mini{height:8px;background:#e2eee4;border-radius:10px;overflow:hidden;margin:12px 0}.progress-mini div{height:100%;background:var(--forest);width:0}
+.inline-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.inline-links a{padding:8px 12px;text-decoration:none;border:1px solid #c6ddcd;border-radius:8px;font-weight:750}
+.inline-links a:hover{background:#ecf5ee}
+@media(max-width:700px){.field-row,.field-row.triple{grid-template-columns:1fr}}
+</style><link href="curso-estilos.css" rel="stylesheet"/></head>
+<body data-chapter="16" data-lesson="16">
+<a class="skip" href="#contenido">Ir al contenido del curso</a><div class="course-fixed-top" id="course-fixed-top">
+<div class="course-shell course-brandline">
+<a aria-label="Ir al temario" class="course-brand-link" href="index.html#temario">
+<img alt="" height="43" src="assets/club-astur-classic.png" width="43"/>
+<span><strong>CLUB ASTUR CLASSIC</strong><small>Curso de iniciación</small></span>
+</a>
+<a class="course-home-link" href="index.html#temario">Ver temario</a>
+</div>
+<div class="course-wayfinding">
+<div class="course-shell course-wayfinding-inner">
+<div aria-label="Ubicación en el curso" class="course-trail" id="course-trail"></div>
+<span aria-live="polite" class="course-loc" id="course-loc">Apartado</span>
+</div>
+<div class="course-progress-track"><div class="course-progress-level" id="course-progress-level"></div></div>
+</div>
+</div>
+
+<header class="hero"><div class="hero-inner">
+<h1>Terminar, comentar y aprender</h1><p>El mejor momento llega también después del último tramo: compartir la experiencia y descubrir qué hemos aprendido.</p>
+</div></header>
+<nav aria-label="Apartados del tema" class="lesson-nav"><div aria-label="Secciones de Terminar, comentar y aprender" class="nav-inner" role="tablist"><button aria-controls="meta" aria-current="page" aria-selected="true" class="nav-btn" data-tab="meta" id="tab-meta" role="tab" type="button">01 · La llegada</button><button aria-controls="resultado" aria-current="false" aria-selected="false" class="nav-btn" data-tab="resultado" id="tab-resultado" role="tab" type="button">02 · Clasificación</button><button aria-controls="repasar" aria-current="false" aria-selected="false" class="nav-btn" data-tab="repasar" id="tab-repasar" role="tab" type="button">03 · Mejorar</button><button aria-controls="practica" aria-current="false" aria-selected="false" class="nav-btn" data-tab="practica" id="tab-practica" role="tab" type="button">04 · Mini-repaso</button></div></nav>
+<main id="contenido"><section aria-labelledby="tab-meta" class="section active" id="meta" role="tabpanel" tabindex="0"><article class="panel lead"><div class="kicker">Acaba el último tramo</div><h2>Todavía queda disfrutar del rally</h2>
+<p class="lead">Cuando termina el último tramo, sigues el itinerario indicado hasta el parque o final de la prueba. Atiende los controles y normas que establezca el organizador.</p>
+<p>Después llega una de las mejores partes: <strong>dejar atrás los nervios, ver los coches y comentar las anécdotas con otros participantes</strong>. No hace falta un gran resultado para haber disfrutado de un gran rally.</p>
+<div class="steps-line"><span>Último TC</span><b>→</b><span>Enlace final</span><b>→</b><span>Parque / llegada</span><b>→</b><span>Resultados</span></div>
+</article></section><section aria-labelledby="tab-resultado" class="section" id="resultado" role="tabpanel" tabindex="0"><article class="panel"><div class="kicker">El resultado no es solo un número</div><h2>Entender las penalizaciones</h2>
+<p>En una clasificación por penalizaciones gana quien acumula menos puntos. Las desviaciones no se borran con otro control: haber pasado antes por uno y después por otro <strong>no cancela automáticamente</strong> los dos errores.</p>
+<div class="dashbox"><div class="dashlabel">Ejemplo didáctico, no una regla de puntuación universal</div><div class="tablewrap"><table><thead><tr><th>Control</th><th>Desviación</th><th>Puntos hipotéticos</th></tr></thead><tbody><tr><td>1</td><td>0,2 s de adelanto</td><td>2</td></tr><tr><td>2</td><td>0,3 s de retraso</td><td>3</td></tr><tr><td>3</td><td>A tiempo</td><td>0</td></tr><tr><th>Total</th><th>Los errores no se compensan</th><th>5</th></tr></tbody></table></div><p class="small">Suponemos únicamente para este ejercicio un punto por décima. La escala real, la precisión del cronometraje y otras sanciones las determina el reglamento de cada prueba.</p></div>
+<p>Los resultados permiten aprender: dónde fuimos más precisos, en qué tramo nos costó navegar y qué podemos ajustar la próxima vez.</p>
+</article></section><section aria-labelledby="tab-repasar" class="section" id="repasar" role="tabpanel" tabindex="0"><article class="panel"><div class="kicker">Sin buscar culpables</div><h2>Tres preguntas que merece la pena hacerse</h2>
+<div class="g3"><div class="tile"><strong>¿Navegamos bien?</strong><small>¿Teníamos claras las viñetas y los reinicios del odómetro?</small></div><div class="tile"><strong>¿Nos coordinamos?</strong><small>¿El piloto entendía las indicaciones del copiloto? ¿Dábamos margen?</small></div><div class="tile"><strong>¿Disfrutamos?</strong><small>¿Qué carretera, coche o conversación recordaremos de este rally?</small></div></div>
+<p>Habrá pruebas que salgan mejor y otras peor. Una buena progresión consiste en <strong>aprender un detalle cada vez</strong>, no en arreglar todos los problemas de golpe.</p>
+</article></section><section aria-labelledby="tab-practica" class="section" id="practica" role="tabpanel" tabindex="0"><article class="panel"><div class="kicker">La clasificación</div><h2>¿Cuántos puntos hemos acumulado?</h2>
+<p>En el ejemplo hipotético anterior, el primer control penaliza 2 puntos, el segundo 3 y el tercero 0. ¿Cuántos puntos suma el equipo?</p>
+<div class="field-row"><div class="field-card"><label for="score16">Puntos totales</label><input id="score16" min="0" placeholder="Tu respuesta" step="1" type="number"/></div><div class="field-card"><label>Comprobar</label><button class="primary" id="check16" type="button">Revisar resultado</button></div></div><div aria-live="polite" class="feedback" id="practice16Feedback"></div>
+</article></section>
+</main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
+<div class="course-shell">
+<div class="course-bottom-caption"><span id="course-bottom-where">Tu recorrido</span><span id="course-bottom-num">1 / 4</span></div>
+<div class="course-bottom-buttons">
+<a class="course-prev" href="index.html#temario" id="course-prev">← Anterior</a>
+<a class="course-index" href="index.html#temario">Temario</a>
+<a class="course-next" href="index.html#temario" id="course-next">Siguiente →</a>
+</div>
+</div>
+</div>
+<footer>Club Astur Classic · Curso de iniciación a la regularidad · </footer>
+<script>(function(){try{let k="astur-bloque5-vistas-v1";let s=JSON.parse(localStorage.getItem(k)||'{}');s["16"]=true;localStorage.setItem(k,JSON.stringify(s));}catch(e){}})();
+
+"use strict";
+function setFeedback(id,ok,msg){
+ const e=document.getElementById(id);
+ if(!e)return;
+ e.className="feedback "+(ok?"good":"bad");
+ e.textContent=msg;
+}
+function wireChoice(boxId,feedbackId,correct,incorrect){
+ const box=document.getElementById(boxId); if(!box)return;
+ const buttons=Array.from(box.querySelectorAll('.choice'));
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const ok=b.dataset.ok==='1';
+  setFeedback(feedbackId,ok,ok?correct:incorrect);
+ }));
+}
+(function(){
+ const tabs=Array.from(document.querySelectorAll('.lesson-nav [data-tab]'));
+ const sections=Array.from(document.querySelectorAll('main > .section'));
+ const ids=sections.map(s=>s.id);
+ function activate(id,scroll){
+  if(!ids.includes(id))id=ids[0];
+  sections.forEach(s=>{let on=s.id===id;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));});
+  tabs.forEach(b=>{let on=b.dataset.tab===id;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-current',on?'page':'false');b.tabIndex=on?0:-1;});
+  try{localStorage.setItem('astur-curso-last-page-v1',JSON.stringify({url:location.pathname.split('/').pop()+'#'+id,at:Date.now()}));}catch(e){}
+  if(scroll){history.replaceState(null,'','#'+id);document.querySelector('.lesson-nav').scrollIntoView({behavior:'smooth',block:'start'});}
+ }
+ tabs.forEach((b,i)=>{
+  b.addEventListener('click',()=>activate(b.dataset.tab,true));
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();activate(tabs[next].dataset.tab,true)}});
+ });
+ window.addEventListener('hashchange',()=>activate(decodeURIComponent(location.hash.slice(1)),false));
+ activate(decodeURIComponent(location.hash.slice(1)),false);
+})();
+
+document.getElementById('check16').addEventListener('click',()=>{const x=document.getElementById('score16').value.trim();const ok=x!==''&&Number(x)===5;setFeedback('practice16Feedback',ok,ok?'Muy bien: 2 + 3 + 0 = 5 puntos.':'Las penalizaciones se suman: 2 + 3 + 0 = 5 puntos.');});
+</script><script>
+(function(){
+"use strict";
+const manifest={"1":{"number":1,"title":"¿Qué es un rally de regularidad?","url":"tema-01-que-es-la-regularidad.html","block":1,"blockName":"Descubrir la regularidad"},"2":{"number":2,"title":"¿Cómo transcurre un rally?","url":"tema-02-como-funciona-un-rally.html","block":1,"blockName":"Descubrir la regularidad"},"3":{"number":3,"title":"¿Cómo se puntúa y quién gana?","url":"tema-03-como-se-puntua.html","block":1,"blockName":"Descubrir la regularidad"},"4":{"number":4,"title":"Inscripción, categoría y reglamento","url":"tema-04-inscripcion-reglamento.html","block":2,"blockName":"Preparar el rally"},"5":{"number":5,"title":"Preparar el coche y el equipo","url":"tema-05-preparar-coche-equipo.html","block":2,"blockName":"Preparar el rally"},"6":{"number":6,"title":"Calibrar nuestro coche","url":"tema-06-calibracion.html","block":2,"blockName":"Preparar el rally"},"7":{"number":7,"title":"Tipos de tramos y tablas de ayuda","url":"tema-07-para-que-sirve-tabla.html","block":2,"blockName":"Preparar el rally"},"8":{"number":8,"title":"La mañana del rally","url":"tema-08-llegada-documentacion.html","block":3,"blockName":"El día del rally"},"9":{"number":9,"title":"Leer el roadbook y sus viñetas","url":"tema-09-rutometro.html","block":3,"blockName":"El día del rally"},"10":{"number":10,"title":"Preparar las distancias de los cruces","url":"tema-10-preparar-vinetas.html","block":3,"blockName":"El día del rally"},"11":{"number":11,"title":"Carnet horario y hora oficial","url":"tema-11-carnet-horario.html","block":3,"blockName":"El día del rally"},"12":{"number":12,"title":"Enlaces y controles horarios","url":"tema-12-enlaces-controles.html","block":4,"blockName":"Dentro del coche"},"13":{"number":13,"title":"La salida de un tramo","url":"tema-13-salida-tramo.html","block":4,"blockName":"Dentro del coche"},"14":{"number":14,"title":"Seguir los tiempos durante un tramo","url":"tema-14-seguir-una-tabla.html","block":4,"blockName":"Dentro del coche"},"15":{"number":15,"title":"Cuando algo no encaja","url":"tema-15-navegar-sin-agobios.html","block":4,"blockName":"Dentro del coche"},"16":{"number":16,"title":"Terminar, comentar y aprender","url":"tema-16-meta-resultados.html","block":5,"blockName":"La meta y el aprendizaje"},"17":{"number":17,"title":"Simula tu primer rally completo","url":"tema-17-simulacion-primer-rally.html","block":5,"blockName":"La meta y el aprendizaje"}};
+const num=Number(document.body.dataset.chapter);
+const chapter=manifest[num];
+if(!chapter)return;
+const sections=[...document.querySelectorAll('main#contenido > .section')];
+const ids=sections.map(s=>s.id);
+const nav=document.querySelector('nav.lesson-nav');
+const sticky=document.getElementById('course-fixed-top');
+const get=id=>document.getElementById(id);
+const idx=()=>Math.max(0,ids.indexOf(decodeURIComponent(location.hash.substring(1))));
+function measure(){document.documentElement.style.setProperty('--course-stick-height',(sticky?sticky.offsetHeight:126)+'px')}
+function current(){return sections.find(s=>s.classList.contains('active'))||sections[idx()]||sections[0]}
+function label(id){
+ const b=[...document.querySelectorAll('nav.lesson-nav .nav-btn')].find(el=>(el.dataset.tab||el.dataset.go)===id);
+ return b?.textContent.trim().replace(/^\d{2}\s*·\s*/,'')||id;
+}
+function save(id){
+ try{
+  let v=JSON.parse(localStorage.getItem('astur-curso-vistas-v2')||'{}');
+  v[String(num)]={section:id,visitedAt:Date.now()};
+  localStorage.setItem('astur-curso-vistas-v2',JSON.stringify(v));
+  localStorage.setItem('astur-curso-last-page-v1',JSON.stringify({url:chapter.url+'#'+id,at:Date.now()}));
+ }catch(e){}
+}
+function show(id,fromLink){
+ if(!ids.includes(id))id=ids[0];
+ if(document.body.dataset.split==="true"){
+  sections.forEach(s=>{let active=s.id===id;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active));});
+  document.querySelectorAll('.lesson-nav .nav-btn').forEach(b=>{
+   let active=(b.dataset.tab||b.dataset.go)===id;
+   b.setAttribute('aria-selected',String(active));b.setAttribute('aria-current',active?'page':'false');
+   b.tabIndex=active?0:-1;
+  });
+ }else if(fromLink){
+  const target=[...document.querySelectorAll('.lesson-nav .nav-btn')].find(b=>(b.dataset.tab||b.dataset.go)===id);
+  // Las páginas originales conservan sus scripts para las actividades y el cambio de apartados
+  if(target && !document.querySelector('#'+CSS.escape(id))?.classList.contains('active'))target.click();
+ }
+ update(id);save(id);
+}
+function position(){
+ const i=current();
+ if(i)return i.id;
+ return ids[0];
+}
+function update(force){
+ const id=ids.includes(force)?force:position(),i=ids.indexOf(id);
+ const t=get('course-trail');
+ if(t){
+  t.replaceChildren();
+  const addLink=(name,url)=>{const a=document.createElement('a');a.textContent=name;a.href=url;t.append(a)};
+  const sep=()=>{const s=document.createElement('span');s.textContent='›';s.className='sep';t.append(s)};
+  addLink('Curso','index.html#temario');sep();
+  addLink('Bloque '+chapter.block,'index.html#bloque-'+chapter.block);sep();
+  const span=document.createElement('span');span.className='current';span.textContent='Tema '+num+' de 17';t.append(span);
+ }
+ if(get('course-loc'))get('course-loc').textContent=(i+1)+'/'+ids.length+' · '+label(id);
+ if(get('course-progress-level'))get('course-progress-level').style.width=((num-1+(i+1)/ids.length)/17*100)+'%';
+ if(get('course-bottom-where'))get('course-bottom-where').textContent='Tema '+num+' · '+label(id);
+ if(get('course-bottom-num'))get('course-bottom-num').textContent='Apartado '+(i+1)+' de '+ids.length;
+ const prev=get('course-prev'),next=get('course-next');
+ if(prev){
+  if(i>0){prev.href='#'+ids[i-1];prev.textContent='← Apartado anterior'}
+  else if(num>1){prev.href=manifest[num-1].url;prev.textContent='← Tema '+(num-1)}
+  else {prev.href='index.html#temario';prev.textContent='← Temario'}
+ }
+ if(next){
+  if(i<ids.length-1){next.href='#'+ids[i+1];next.textContent='Siguiente apartado →'}
+  else if(num<17){next.href=manifest[num+1].url;next.textContent='Tema '+(num+1)+' →'}
+  else {next.href='index.html#progreso';next.textContent='Volver al curso →'}
+ }
+ measure();
+}
+document.querySelectorAll('.lesson-nav .nav-btn').forEach(b=>{
+ b.addEventListener('click',()=>{
+   const id=b.dataset.tab||b.dataset.go;
+   if(!ids.includes(id))return;
+   if(document.body.dataset.split==="true")history.replaceState(null,'','#'+id);
+   queueMicrotask(()=>{show(id,false);measure()});
+ });
+});
+document.querySelectorAll('#course-prev, #course-next').forEach(a=>{
+ a.addEventListener('click',ev=>{
+  const href=a.getAttribute('href')||'';
+  if(href.startsWith('#')&&ids.includes(href.slice(1))){
+   ev.preventDefault();
+   const id=href.slice(1);
+   const tab=[...document.querySelectorAll('.lesson-nav .nav-btn')].find(b=>(b.dataset.tab||b.dataset.go)===id);
+   if(tab)tab.click();
+   if(document.body.dataset.split==='true')show(id,false);
+   history.replaceState(null,'','#'+id);
+   const target=nav||document.getElementById('contenido');
+   if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+   update(id);
+  }
+ });
+});
+window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.substring(1));if(ids.includes(id))show(id,true)});
+if(document.body.dataset.split==='true'){
+ document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{
+  const d=get('modal'),img=get('modalImg'),orig=b.querySelector('img');
+  if(!d||!img||!orig)return;
+  img.src=orig.src;img.alt=orig.alt||'Documento ampliado';d.showModal?.();
+ }));
+ get('closeModal')?.addEventListener('click',()=>get('modal')?.close());
+ get('modal')?.addEventListener('click',e=>{if(e.target.id==='modal')get('modal').close()});
+}
+measure();
+if(window.ResizeObserver&&sticky)new ResizeObserver(measure).observe(sticky);
+window.addEventListener('resize',measure);
+let start=decodeURIComponent(location.hash.slice(1));
+if(!ids.includes(start))start=position();
+show(start,true);
+})();
+</script></body></html>
