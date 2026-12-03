@@ -1,0 +1,50 @@
+ESCUELA DE REGULARIDAD · CLUB ASTUR CLASSIC
+=========================================
+
+ESTRUCTURA PARA GITHUB PAGES
+Todos los ficheros deben quedar en la RAÍZ del repositorio Escuela_de_regularidad.
+Sube el CONTENIDO de este ZIP descomprimido (no la carpeta que lo contiene).
+
+index.html                          Nueva portada con tarjetas
+escuela-estilos.css                 Estilos de portada y páginas de prácticas
+assets/                             Banners aportados por el club, optimizados
+curso/index.html                    Portada del curso existente
+curso/tema-01...17.html             17 lecciones existentes
+curso/curso-estilos.css             Estilos del curso existentes
+curso/assets/                       Imágenes originales del curso
+practicas/calibracion.html          Presentación del tramo de calibración
+practicas/tramo-practica.html       Presentación del tramo de práctica
+practicas/tablas-tramo.html         Presentación de las tablas de práctica
+practicas/documentos/*.pdf         Tres PDF originales
+herramientas/generador-tablas.html  Generador v7 aportado por el club
+.nojekyll                           Indica a GitHub Pages que no use Jekyll
+
+INSTALACIÓN EN EL REPOSITORIO EXISTENTE
+1) Guarda una copia de seguridad de los archivos actuales.
+2) Descomprime este ZIP en tu equipo.
+3) En GitHub entra al repositorio Escuela_de_regularidad, rama main.
+4) Add file > Upload files; sube todos los archivos y carpetas indicados.
+5) Si GitHub muestra cambios/sustituciones, confirma con Commit changes.
+6) Verifica que la raiz del repositorio contiene index.html, curso/, practicas/,
+   herramientas/, assets/ y escuela-estilos.css.
+7) En Settings > Pages, manten main / (root).
+8) Abre tu URL de Pages y comprueba los 6 accesos principales.
+
+IMPORTANTE
+- Los 17 temas originales se han conservado; solo se ha añadido un pequeño enlace
+  "Escuela de Regularidad" para poder salir del curso.
+- El progreso basado en localStorage sigue usando el mismo dominio GitHub Pages.
+  La nueva estructura en carpetas no añade cuentas ni envía datos a servidores.
+- No hay formulario de contacto, analytics ni recogida de datos personales en esta
+  versión. Son posibles mejoras posteriores pendientes de aprobación.
+- Los PDF de prácticas son los facilitados por Club Astur Classic.
+- La primera práctica conserva las viñetas incompletas del PDF original.
+- El factor de calibración es propio de cada coche y nunca debe copiarse de ejemplos.
+- Las velocidades de los documentos no anulan las normas de circulación.
+- En la herramienta de tablas no se ha alterado su lógica: solo se añadió
+  la navegación de vuelta a la escuela.
+
+ARCHIVOS ANTIGUOS EN LA RAÍZ
+Si antes tenías tema-01...tema-17.html y curso-estilos.css directamente
+en la raíz, GitHub NO los borrará al subir esta estructura. Déjalos mientras
+compruebas la nueva versión; más adelante podrás retirar los duplicados.

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#093d30" name="theme-color"/>
+<title>Tema 10 · Preparar las distancias de los cruces | Astur Classic</title>
+<style>
+:root{--forest:#0a503d;--forest2:#0d6b4d;--ink:#182923;--muted:#4e655c;--bg:#f1f5f0;--paper:#fff;--line:#d5e2d8;--soft:#eaf3ec;--gold:#e9bb62;--danger:#ad3438;--ok:#0b764d;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,input{font:inherit}
+button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eda942;outline-offset:3px}
+a{color:var(--forest)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.045em}h2{font-size:clamp(1.45rem,3.5vw,2.15rem);line-height:1.2;letter-spacing:-.025em;margin-bottom:12px}h3{font-size:1.1rem;margin-bottom:6px}
+p+p{margin-top:10px}small{font-size:.82rem}strong{font-weight:750}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;z-index:100;background:white;padding:12px}
+.hero{background:linear-gradient(110deg,#05281f,#0a563f 75%);color:white;padding:34px 20px 31px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:-90px;right:-100px;width:400px;height:400px;border:40px solid #ffffff0b;border-radius:50%;pointer-events:none}
+.hero-inner{max-width:1150px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-weight:800;letter-spacing:.13em;font-size:.73rem;text-transform:uppercase;color:#bce9cb}
+.hero p{max-width:690px;margin-top:13px;color:#d5eee0;font-size:1.02rem}
+.hero-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid #ffffff66;color:white;border-radius:100px;padding:5px 12px;font-size:.78rem;font-weight:700}
+.primary,.outline,.ghost{border:0;border-radius:10px;padding:11px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:#08734e;color:white}.primary:hover{background:#065c3f}
+.primary.light{background:#f5fff8;color:#0a563f}.primary.light:hover{background:#e0f5e8}
+.outline{background:#fff;border:1px solid #a9caba;color:var(--forest)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+nav{position:sticky;top:0;background:#fffefdeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+.nav-inner{max-width:1150px;padding:8px 16px;margin:auto;display:flex;gap:8px;overflow-x:auto}
+.nav-btn{white-space:nowrap;background:transparent;color:#466357;border:0;border-radius:8px;padding:9px 12px;font-size:.88rem;font-weight:700}
+.nav-btn[aria-current="page"]{background:var(--forest);color:white}
+main{max-width:1150px;margin:auto;padding:25px 16px 65px}
+.section{display:none;animation:fade .2s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.panel,.note,.exercise{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,3vw,28px);margin:15px 0}
+.panel.lead{border-top:5px solid #179464}
+.kicker{font-size:.73rem;color:var(--forest2);letter-spacing:.10em;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.lead-text{font-size:1.11rem;max-width:800px}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{background:var(--soft);padding:16px;border-radius:12px}
+.stat span{display:block;color:var(--muted);font-size:.82rem}.stat b{display:block;font-size:1.48rem;color:var(--forest);line-height:1.3}
+.callout{background:#e8f4eb;border-left:4px solid #0a794f;padding:15px 17px;border-radius:8px;margin:16px 0}
+.warn{background:#fff7e8;border-left:4px solid #d99a30;padding:15px 17px;border-radius:8px;margin:16px 0}
+.step{display:flex;align-items:flex-start;gap:13px;padding:14px 0}
+.step+.step{border-top:1px solid var(--line)}
+.number{min-width:30px;height:30px;background:var(--forest);border-radius:50%;display:flex;justify-content:center;align-items:center;color:white;font-weight:800}
+.figure{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.figure img{display:block;width:100%;height:auto;border-radius:5px}
+figcaption{font-size:.78rem;color:var(--muted);padding:9px 2px 0}
+.image-button{border:0;background:transparent;text-align:left;padding:0;width:100%}
+.image-button:focus-visible{outline:3px solid #eda942}
+input[type="number"],input[type="text"],input[type="time"]{border:1px solid #afc5b7;background:white;border-radius:9px;min-height:44px;padding:9px 11px;width:100%;color:var(--ink)}
+label{font-weight:700;display:block;margin-bottom:5px;font-size:.9rem}
+label span{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
+.form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.form-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big-formula{text-align:center;background:var(--forest);color:white;padding:19px;border-radius:12px;font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;margin:16px 0}
+.mini{font-size:.83rem;color:var(--muted)}
+.result{background:#f1f8f1;border:1px solid #c3dfcb;border-radius:12px;padding:16px;margin-top:12px}
+.result strong{color:#096443}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:650}
+.feedback:empty{display:none}
+.feedback.good{background:#e2f3e9;color:#0d5838}
+.feedback.bad{background:#fff0ed;color:#90312a}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dce7df;text-align:left;padding:11px 8px}
+th{color:var(--forest);background:#ecf5ee;font-size:.85rem}
+tbody tr:nth-child(even){background:#fafcf9}
+.table-scroll{overflow-x:auto}
+td input{min-width:90px;width:110px!important}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.timeline{display:flex;gap:5px;margin-top:16px;flex-wrap:wrap}
+.timeline-item{flex:1;min-width:130px;border:1px solid #c7dbce;border-radius:10px;background:#f9fcf8;padding:12px}
+.timeline-item span{display:block;font-size:.74rem;color:var(--muted)}.timeline-item strong{font-size:1.04rem}
+.inline-math{font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
+.km{font-variant-numeric:tabular-nums}
+.carnet-img{max-width:380px;margin:0 auto}.carnet-img img{width:100%}
+.details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+summary{font-weight:750;cursor:pointer}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #d9e5dc;border-radius:11px;padding:12px;margin:9px 0;cursor:pointer}
+.quiz-option:hover{border-color:#8fc0a5}
+.quiz-option input{accent-color:var(--forest);margin-top:5px;min-width:17px;min-height:17px}
+.progress-rail{height:10px;background:#d9e7dc;border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:#168c5c;width:0%;transition:width .25s}
+.topic-chip{display:inline-flex;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#e8f3ed;color:var(--forest);padding:5px 10px;border-radius:100px}
+.question-box{margin:20px 0 8px}
+.question-box h3{font-size:1.15rem;line-height:1.35}
+.progress-info{display:flex;justify-content:space-between;gap:15px;margin-bottom:7px;font-size:.82rem;color:var(--muted)}
+.footnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px}
+footer{max-width:1150px;margin:0 auto;padding:0 16px 40px;color:#61766a;font-size:.79rem}
+#modal{border:0;border-radius:12px;padding:14px;max-width:min(96vw,1050px);max-height:90vh;box-shadow:0 25px 100px #091a12b0}
+#modal::backdrop{background:#001b13c9}#modal img{max-width:100%;max-height:75vh;object-fit:contain}#modal button{margin-bottom:8px}
+.hidden{display:none!important}
+@media(max-width:760px){.grid2,.grid3,.form-row,.form-row.two{grid-template-columns:1fr}.hero{padding:25px 17px}.nav-inner{padding:7px}.nav-btn{padding:8px 10px}.panel,.exercise{padding:16px}.table-scroll td input{min-width:75px;width:88px!important}th,td{padding:9px 5px}}
+@media print{nav,.hero-tools,.form-actions,.footnav,.quiz-option,.no-print{display:none!important}main{padding:0}.section{display:block!important;break-before:page}.panel{box-shadow:none;border:1px solid #ddd}.hero{color:#111;background:#fff;padding:10px 0}.hero p,.eyebrow{color:#333}body{background:white}button{display:none}}
+
+ 
+/* Curso integrado: misma cabecera que la portada y una unidad con navegación interna */
+.course-top{border-bottom:1px solid #dae7dc;background:#fff}
+.course-top-inner{max-width:1150px;min-height:70px;padding:9px 18px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.course-brand{text-decoration:none;color:#193c2b;display:flex;align-items:center;gap:11px}
+.course-brand img{width:44px;height:44px;object-fit:contain}
+.course-brand strong{display:block;font-size:.83rem;letter-spacing:.02em;line-height:1.2}
+.course-brand small{display:block;color:#60786b;font-size:.69rem;letter-spacing:.10em;text-transform:uppercase;font-weight:800}
+.back-to-course{text-decoration:none;color:#165b43;font-size:.86rem;font-weight:800;padding:10px 12px;border:1px solid #cee0d3;border-radius:9px}
+.back-to-course:hover{background:#eff6ef}
+.hero{padding:25px 20px 23px;background:linear-gradient(115deg,#0d392d,#165b43)}
+.hero::after{width:300px;height:300px}
+.hero h1{font-size:clamp(1.75rem,3.5vw,2.5rem);letter-spacing:-.036em}
+.hero p{font-size:.94rem;max-width:800px;margin-top:7px}
+.hero-tools{margin-top:17px}
+.hero-tools .pill{background:transparent}
+.nav-inner{max-width:1150px}
+main{max-width:1110px}
+@media(max-width:600px){.course-top-inner{padding:9px 15px}.course-brand strong{font-size:.72rem}.course-brand img{width:39px;height:39px}.back-to-course{font-size:.74rem;padding:7px 9px}.hero{padding:23px 16px}.hero h1{font-size:1.85rem}.hero-tools .pill:nth-child(2){display:none}}
+</style>
+<link href="curso-estilos.css" rel="stylesheet"/>
+<style id="escuela-return-style">
+.escuela-return{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eff8f1;border-bottom:1px solid #c8dfd0;padding:7px max(16px,calc((100vw - 1100px)/2));font:700 12px system-ui,sans-serif;color:#345c45}
+.escuela-return a{color:#075b3e;text-decoration:none;border:1px solid #b2d8be;background:#fff;border-radius:6px;padding:5px 9px}
+.escuela-return a:hover{text-decoration:underline}
+@media(max-width:500px){.escuela-return span{display:none}}
+</style>
+</head>
+<body data-chapter="10" data-split="true">
+<div class="escuela-return"><a href="../index.html">← Escuela de Regularidad</a><span>01 · Curso básico · 17 temas</span></div>
+<a class="skip" href="#contenido">Ir al contenido del curso</a><div class="course-fixed-top" id="course-fixed-top">
+<div class="course-shell course-brandline">
+<a aria-label="Ir al temario" class="course-brand-link" href="index.html#temario">
+<img alt="" height="43" src="assets/club-astur-classic.png" width="43"/>
+<span><strong>CLUB ASTUR CLASSIC</strong><small>Curso de iniciación</small></span>
+</a>
+<a class="course-home-link" href="index.html#temario">Ver temario</a>
+</div>
+<div class="course-wayfinding">
+<div class="course-shell course-wayfinding-inner">
+<div aria-label="Ubicación en el curso" class="course-trail" id="course-trail"></div>
+<span aria-live="polite" class="course-loc" id="course-loc">Apartado</span>
+</div>
+<div class="course-progress-track"><div class="course-progress-level" id="course-progress-level"></div></div>
+</div>
+</div>
+<header class="hero">
+<div class="hero-inner">
+<div class="eyebrow">Bloque 3 · Tema 10 de 17</div>
+<h1>Preparar las distancias de los cruces</h1>
+<p>Practica cómo calcular la referencia del coche para cada viñeta, utilizando DIS y el factor.</p>
+<div class="hero-tools">
+<span class="pill">Sin aparatos especializados</span>
+<span class="pill">1 apartado</span>
+</div>
+</div>
+</header>
+<nav aria-label="Apartados del tema" class="lesson-nav">
+<div class="nav-inner" id="navigation">
+<button aria-current="page" aria-selected="true" class="nav-btn" data-tab="practicar" type="button">Cálculo de REF</button>
+</div>
+</nav>
+<main id="contenido">
+<section aria-hidden="false" aria-labelledby="title-practicar" class="section active" id="practicar">
+<div class="panel lead">
+<div class="kicker">Tema 10 · Taller de copiloto</div>
+<h2 id="title-practicar">Prepara las distancias de tres viñetas</h2>
+<p class="lead-text">El organizador te entrega el rutómetro entre una y tres horas antes de la salida, según la prueba y tu dorsal. Tienes que localizar las viñetas, entender qué maniobra te piden y calcular qué marcará <em>aproximadamente</em> tu coche en cada una.</p>
+<div class="big-formula">REF = DIS × factor de TU coche</div>
+<div class="warn"><strong>Antes de hacer cálculos reales:</strong> el factor no es universal. Primero calcula el tuyo recorriendo el tramo de calibración del organizador (tema 6). En la tabla que sigue, <strong>0,990 es únicamente un ejemplo inventado</strong>; no debes copiarlo para tu rally.</div>
+<div class="callout"><strong>Una recomendación sencilla:</strong> deja la distancia oficial claramente visible y anota también la referencia calculada para tu coche. Cada copiloto escoge dónde le resulta más cómodo escribirla.</div>
+<h3>La misma REF aparece en las tablas de regularidad</h3>
+<p>En el documento que has recibido, la columna REF está vacía: cada equipo debe completar su lectura prevista. La aplicación del club calcula las velocidades y los tiempos, y tú adaptas la distancia a tu coche.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>DIS · oficial</th><th>VEL · km/h</th><th>REF · coche (ejemplo ficticio F = 0,990)</th><th>TIE · tiempo ideal</th></tr></thead>
+<tbody>
+<tr><td>1,175 km</td><td>40</td><td><strong>1,163 km</strong></td><td>01:28,1</td></tr>
+<tr><td>1,808 km</td><td>39</td><td><strong>1,790 km</strong></td><td>02:25,1</td></tr>
+<tr><td>3,377 km</td><td>43</td><td><strong>3,343 km</strong></td><td>04:49,9</td></tr>
+</tbody>
+</table></div>
+<p class="mini">Filas tomadas de la tabla del tramo de práctica de Astur Classic. REF se ha calculado aquí con el factor ficticio 0,990.</p>
+</div>
+<div class="exercise">
+<div class="kicker">Distancias reales del rutómetro · factor introducido por el alumno</div>
+<h3>Calcula REF con el factor de tu coche</h3>
+<p>Escribe el factor que has calculado en el tema 6. Si no tienes todavía una medición propia, pulsa «Cargar factor ficticio» para ensayar el cálculo sin confundirlo con una calibración real.</p>
+<div class="form-row two" style="margin-top:12px">
+<div><label for="factorCruces">Factor de calibración que vas a practicar</label><input id="factorCruces" inputmode="decimal" type="text" placeholder="Tu factor (ej.: 0,990 es ficticio)"/></div>
+<div><label>Ejemplo de entrenamiento</label><button class="outline" id="demoFactor10" type="button">Cargar factor ficticio 0,990</button></div>
+</div>
+<p class="mini">Introduce kilómetros con tres decimales. Los cruces proceden de las viñetas 2, 3 y 5 del TC1. La referencia calculada es teórica: recuerda que el odómetro original puede saltar de 100 en 100 m.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Viñeta</th><th>DIS oficial</th><th>REF calculada</th><th>Información para identificar</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>1,175 km</td><td><input aria-label="REF de la viñeta 2" id="ref2" inputmode="decimal" placeholder="0,000" type="text"/></td><td>Señal Pañeda</td></tr>
+<tr><td>3</td><td>1,808 km</td><td><input aria-label="REF de la viñeta 3" id="ref3" inputmode="decimal" placeholder="0,000" type="text"/></td><td>Poladura / Casa de Anes</td></tr>
+<tr><td>5</td><td>4,353 km</td><td><input aria-label="REF de la viñeta 5" id="ref5" inputmode="decimal" placeholder="0,000" type="text"/></td><td>Urbanización Fuentepino</td></tr>
+</tbody>
+</table></div>
+<div class="form-actions"><button class="primary" id="checkRefs" type="button">Comprobar las tres</button><button class="outline" id="showRefs" type="button">Ver solución razonada</button></div>
+<div aria-live="polite" class="feedback" id="refsFeedback" role="status"></div>
+</div>
+<div class="panel">
+<h3>¿Y si la distancia del coche no coincide al llegar?</h3>
+<p>Una trazada diferente, la precisión del odómetro o una referencia difícil pueden hacer que una viñeta no aparezca exactamente cuando esperabas. <strong>En este curso no vamos a entrar en correcciones avanzadas de trazada.</strong></p>
+<p>Lo importante es no tomar un desvío por intuición. Confirma el dibujo, las señales y la siguiente referencia. Si hay dudas, deteneos en un lugar seguro y permitido, revisad juntos el rutómetro y continuad cuando tengáis claro el recorrido. Perder unos segundos suele ser preferible a perder el camino.</p>
+</div>
+</section>
+</main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
+<div class="course-shell">
+<div class="course-bottom-caption"><span id="course-bottom-where">Tu recorrido</span><span id="course-bottom-num">1 / 4</span></div>
+<div class="course-bottom-buttons">
+<a class="course-prev" href="index.html#temario" id="course-prev">← Anterior</a>
+<a class="course-index" href="index.html#temario">Temario</a>
+<a class="course-next" href="index.html#temario" id="course-next">Siguiente →</a>
+</div>
+</div>
+</div>
+<footer>
+<br/><strong>Club Astur Classic · Curso de iniciación a la regularidad</strong><br/>
+  Ejemplos basados en documentación real de rallies de Astur Classic y en el tramo de calibración formativo. Los horarios elegidos por el alumno son ficticios y se usan solo para aprender a calcular. La circulación se ajustará siempre a las normas de tráfico y al reglamento particular de cada prueba.
+</footer>
+<script>
+(function(){
+"use strict";
+const manifest={"1":{"number":1,"title":"¿Qué es un rally de regularidad?","url":"tema-01-que-es-la-regularidad.html","block":1,"blockName":"Descubrir la regularidad"},"2":{"number":2,"title":"¿Cómo transcurre un rally?","url":"tema-02-como-funciona-un-rally.html","block":1,"blockName":"Descubrir la regularidad"},"3":{"number":3,"title":"¿Cómo se puntúa y quién gana?","url":"tema-03-como-se-puntua.html","block":1,"blockName":"Descubrir la regularidad"},"4":{"number":4,"title":"Inscripción, categoría y reglamento","url":"tema-04-inscripcion-reglamento.html","block":2,"blockName":"Preparar el rally"},"5":{"number":5,"title":"Preparar el coche y el equipo","url":"tema-05-preparar-coche-equipo.html","block":2,"blockName":"Preparar el rally"},"6":{"number":6,"title":"Calibrar nuestro coche","url":"tema-06-calibracion.html","block":2,"blockName":"Preparar el rally"},"7":{"number":7,"title":"Tipos de tramos y tablas de ayuda","url":"tema-07-para-que-sirve-tabla.html","block":2,"blockName":"Preparar el rally"},"8":{"number":8,"title":"La mañana del rally","url":"tema-08-llegada-documentacion.html","block":3,"blockName":"El día del rally"},"9":{"number":9,"title":"Leer el roadbook y sus viñetas","url":"tema-09-rutometro.html","block":3,"blockName":"El día del rally"},"10":{"number":10,"title":"Preparar las distancias de los cruces","url":"tema-10-preparar-vinetas.html","block":3,"blockName":"El día del rally"},"11":{"number":11,"title":"Carnet horario y hora oficial","url":"tema-11-carnet-horario.html","block":3,"blockName":"El día del rally"},"12":{"number":12,"title":"Enlaces y controles horarios","url":"tema-12-enlaces-controles.html","block":4,"blockName":"Dentro del coche"},"13":{"number":13,"title":"La salida de un tramo","url":"tema-13-salida-tramo.html","block":4,"blockName":"Dentro del coche"},"14":{"number":14,"title":"Seguir los tiempos durante un tramo","url":"tema-14-seguir-una-tabla.html","block":4,"blockName":"Dentro del coche"},"15":{"number":15,"title":"Cuando algo no encaja","url":"tema-15-navegar-sin-agobios.html","block":4,"blockName":"Dentro del coche"},"16":{"number":16,"title":"Terminar, comentar y aprender","url":"tema-16-meta-resultados.html","block":5,"blockName":"La meta y el aprendizaje"},"17":{"number":17,"title":"Simula tu primer rally completo","url":"tema-17-simulacion-primer-rally.html","block":5,"blockName":"La meta y el aprendizaje"}};
+const num=Number(document.body.dataset.chapter);
+const chapter=manifest[num];
+if(!chapter)return;
+const sections=[...document.querySelectorAll('main#contenido > .section')];
+const ids=sections.map(s=>s.id);
+const nav=document.querySelector('nav.lesson-nav');
+const sticky=document.getElementById('course-fixed-top');
+const get=id=>document.getElementById(id);
+const idx=()=>Math.max(0,ids.indexOf(decodeURIComponent(location.hash.substring(1))));
+function measure(){document.documentElement.style.setProperty('--course-stick-height',(sticky?sticky.offsetHeight:126)+'px')}
+function current(){return sections.find(s=>s.classList.contains('active'))||sections[idx()]||sections[0]}
+function label(id){
+ const b=[...document.querySelectorAll('nav.lesson-nav .nav-btn')].find(el=>(el.dataset.tab||el.dataset.go)===id);
+ return b?.textContent.trim().replace(/^\d{2}\s*·\s*/,'')||id;
+}
+function save(id){
+ try{
+  let v=JSON.parse(localStorage.getItem('astur-curso-vistas-v2')||'{}');
+  v[String(num)]={section:id,visitedAt:Date.now()};
+  localStorage.setItem('astur-curso-vistas-v2',JSON.stringify(v));
+  localStorage.setItem('astur-curso-last-page-v1',JSON.stringify({url:chapter.url+'#'+id,at:Date.now()}));
+ }catch(e){}
+}
+function show(id,fromLink){
+ if(!ids.includes(id))id=ids[0];
+ if(document.body.dataset.split==="true"){
+  sections.forEach(s=>{let active=s.id===id;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active));});
+  document.querySelectorAll('.lesson-nav .nav-btn').forEach(b=>{
+   let active=(b.dataset.tab||b.dataset.go)===id;
+   b.setAttribute('aria-selected',String(active));b.setAttribute('aria-current',active?'page':'false');
+   b.tabIndex=active?0:-1;
+  });
+ }else if(fromLink){
+  const target=[...document.querySelectorAll('.lesson-nav .nav-btn')].find(b=>(b.dataset.tab||b.dataset.go)===id);
+  // Las páginas originales conservan sus scripts para las actividades y el cambio de apartados
+  if(target && !document.querySelector('#'+CSS.escape(id))?.classList.contains('active'))target.click();
+ }
+ update(id);save(id);
+}
+function position(){
+ const i=current();
+ if(i)return i.id;
+ return ids[0];
+}
+function update(force){
+ const id=ids.includes(force)?force:position(),i=ids.indexOf(id);
+ const t=get('course-trail');
+ if(t){
+  t.replaceChildren();
+  const addLink=(name,url)=>{const a=document.createElement('a');a.textContent=name;a.href=url;t.append(a)};
+  const sep=()=>{const s=document.createElement('span');s.textContent='›';s.className='sep';t.append(s)};
+  addLink('Curso','index.html#temario');sep();
+  addLink('Bloque '+chapter.block,'index.html#bloque-'+chapter.block);sep();
+  const span=document.createElement('span');span.className='current';span.textContent='Tema '+num+' de 17';t.append(span);
+ }
+ if(get('course-loc'))get('course-loc').textContent=(i+1)+'/'+ids.length+' · '+label(id);
+ if(get('course-progress-level'))get('course-progress-level').style.width=((num-1+(i+1)/ids.length)/17*100)+'%';
+ if(get('course-bottom-where'))get('course-bottom-where').textContent='Tema '+num+' · '+label(id);
+ if(get('course-bottom-num'))get('course-bottom-num').textContent='Apartado '+(i+1)+' de '+ids.length;
+ const prev=get('course-prev'),next=get('course-next');
+ if(prev){
+  if(i>0){prev.href='#'+ids[i-1];prev.textContent='← Apartado anterior'}
+  else if(num>1){prev.href=manifest[num-1].url;prev.textContent='← Tema '+(num-1)}
+  else {prev.href='index.html#temario';prev.textContent='← Temario'}
+ }
+ if(next){
+  if(i<ids.length-1){next.href='#'+ids[i+1];next.textContent='Siguiente apartado →'}
+  else if(num<17){next.href=manifest[num+1].url;next.textContent='Tema '+(num+1)+' →'}
+  else {next.href='index.html#progreso';next.textContent='Volver al curso →'}
+ }
+ measure();
+}
+document.querySelectorAll('.lesson-nav .nav-btn').forEach(b=>{
+ b.addEventListener('click',()=>{
+   const id=b.dataset.tab||b.dataset.go;
+   if(!ids.includes(id))return;
+   if(document.body.dataset.split==="true")history.replaceState(null,'','#'+id);
+   queueMicrotask(()=>{show(id,false);measure()});
+ });
+});
+document.querySelectorAll('#course-prev, #course-next').forEach(a=>{
+ a.addEventListener('click',ev=>{
+  const href=a.getAttribute('href')||'';
+  if(href.startsWith('#')&&ids.includes(href.slice(1))){
+   ev.preventDefault();
+   const id=href.slice(1);
+   const tab=[...document.querySelectorAll('.lesson-nav .nav-btn')].find(b=>(b.dataset.tab||b.dataset.go)===id);
+   if(tab)tab.click();
+   if(document.body.dataset.split==='true')show(id,false);
+   history.replaceState(null,'','#'+id);
+   const target=nav||document.getElementById('contenido');
+   if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+   update(id);
+  }
+ });
+});
+window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.substring(1));if(ids.includes(id))show(id,true)});
+if(document.body.dataset.split==='true'){
+ document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{
+  const d=get('modal'),img=get('modalImg'),orig=b.querySelector('img');
+  if(!d||!img||!orig)return;
+  img.src=orig.src;img.alt=orig.alt||'Documento ampliado';d.showModal?.();
+ }));
+ get('closeModal')?.addEventListener('click',()=>get('modal')?.close());
+ get('modal')?.addEventListener('click',e=>{if(e.target.id==='modal')get('modal').close()});
+}
+measure();
+if(window.ResizeObserver&&sticky)new ResizeObserver(measure).observe(sticky);
+window.addEventListener('resize',measure);
+let start=decodeURIComponent(location.hash.slice(1));
+if(!ids.includes(start))start=position();
+show(start,true);
+})();
+</script><script>
+
+(function(){
+"use strict";
+const ch=Number(document.body.dataset.chapter);
+if(![6,10,11].includes(ch))return;
+const $=id=>document.getElementById(id),num=s=>parseFloat(String(s).replace(',','.')),
+fmt=n=>Number(n).toFixed(3).replace('.',',');
+const KEY='astur-classic-escuela-nav-v1';
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+state.practice=state.practice||{};state.questions=state.questions||{};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+function feedback(id,good,text){let el=$(id);if(!el)return;el.className='feedback '+(good?'good':'bad');el.innerHTML=text}
+if(ch===6){
+ const calc=()=>{
+  let ida=num($('lecturaIda').value),vuelta=num($('lecturaVuelta').value);
+  if(!(ida>0&&vuelta>0))return feedback('resultadoFactor',false,'Introduce lecturas válidas.');
+  let f1=ida/6.269,f2=vuelta/4.494,media=(f1+f2)/2;
+  $('resultadoFactor').innerHTML='<strong>Factor ida: '+fmt(f1)+' · Factor vuelta: '+fmt(f2)+'</strong><br>Media: <strong>'+fmt(media)+'</strong> · Diferencia: '+fmt(Math.abs(f1-f2))+'.<br><small>Si las medidas son parecidas, se puede usar la media; si difieren mucho, conviene repetir las dos mediciones. En último caso se utiliza la ida según el criterio del club.</small>';
+  state.practice.ida=$('lecturaIda').value;state.practice.vuelta=$('lecturaVuelta').value;persist();
+ };
+ const diff=()=>{
+  let f=num($('factorEjercicio').value),dis=num($('distEjercicio').value);
+  if(!(f>0&&dis>=0))return feedback('resultadoPerdida',false,'Introduce un factor y una distancia válidos.');
+  let ref=dis*f,perkm=(f-1)*1000,total=dis*perkm;
+  let frases=perkm<0?'Tu odómetro marca '+Math.abs(perkm).toLocaleString('es-ES',{maximumFractionDigits:1})+' m menos por km oficial.':perkm>0?'Tu odómetro marca '+perkm.toLocaleString('es-ES',{maximumFractionDigits:1})+' m más por km oficial.':'La medida coincide.';
+  let cien=Math.abs(f-1)>1e-8?'Acumularías una diferencia de 100 m a los <strong>'+fmt(.1/Math.abs(f-1))+' km oficiales</strong>.':'No acumulas diferencia con este factor.';
+  $('resultadoPerdida').innerHTML='REF prevista: <strong>'+fmt(ref)+' km</strong> · Diferencia acumulada: <strong>'+total.toLocaleString('es-ES',{maximumFractionDigits:1})+' m</strong>.<br>'+frases+' '+cien;
+  state.practice.factor=$('factorEjercicio').value;state.practice.distance=$('distEjercicio').value;persist();
+ };
+ if(state.practice.ida)$('lecturaIda').value=state.practice.ida;
+ if(state.practice.vuelta)$('lecturaVuelta').value=state.practice.vuelta;
+ if(state.practice.factor)$('factorEjercicio').value=state.practice.factor;
+ if(state.practice.distance)$('distEjercicio').value=state.practice.distance;
+ $('calcFactor').addEventListener('click',calc);
+ $('resetFactor').addEventListener('click',()=>{$('lecturaIda').value='6,207';$('lecturaVuelta').value='4,449';calc()});
+ ['factorEjercicio','distEjercicio'].forEach(id=>$(id).addEventListener('input',diff));
+ calc();diff();
+}
+if(ch===10){
+ const vals=[['ref2',1.175],['ref3',1.808],['ref5',4.353]];
+ const check=show=>{
+  const factor=num($('factorCruces').value);
+  if(!(factor>0&&factor<3))return feedback('refsFeedback',false,'Indica primero el factor que has calculado en el tema 6, o carga el ejemplo ficticio para entrenar.');
+  let count=0,ex=[];
+  vals.forEach(([id,dis])=>{
+   const expected=Number((dis*factor).toFixed(3));
+   if(show)$(id).value=fmt(expected);
+   const v=num($(id).value);
+   if(Math.abs(v-expected)<=.0005001)count++;
+   ex.push(fmt(dis)+' × '+fmt(factor)+' = <strong>'+fmt(expected)+'</strong> km');
+   state.practice[id]=$(id).value;
+  });
+  feedback('refsFeedback',count===3,show?'Soluciones:<br>'+ex.join('<br>'):count+'/3 correctas. '+(count===3?'Ya sabes preparar REF.':'Comprueba tus multiplicaciones y redondea a tres decimales.'));
+  persist();
+ };
+ vals.forEach(([id])=>{if(state.practice[id])$(id).value=state.practice[id];$(id).addEventListener('change',()=>{state.practice[id]=$(id).value;persist()})});
+ if(state.practice.factorCruces)$('factorCruces').value=state.practice.factorCruces;
+ $('factorCruces').addEventListener('change',()=>{state.practice.factorCruces=$('factorCruces').value;persist();});
+ $('demoFactor10').addEventListener('click',()=>{$('factorCruces').value='0,990';state.practice.factorCruces='';persist();feedback('refsFeedback',true,'Usas el factor FICTICIO 0,990 únicamente para practicar. Para tu coche calcula el suyo en el tema 6.');});
+ $('checkRefs').addEventListener('click',()=>check(false));
+ $('showRefs').addEventListener('click',()=>check(true));
+}
+if(ch===11){
+ const fmtTime=m=>{m=(m%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+ const parseTime=s=>{if(!/^\d{2}:\d{2}$/.test(s))return NaN;const[h,m]=s.split(':').map(Number);return h<24&&m<60?h*60+m:NaN};
+ const inputs=[...document.querySelectorAll('#carnetTable input[data-minute]')];
+ function updateStart(){
+  $('startHeading').textContent=$('startTime').value||'—';
+  $('firstStart').textContent=$('startTime').value||'—';
+  state.practice.start=$('startTime').value;persist();
+ }
+ function carnet(show){
+  const start=parseTime($('startTime').value);
+  if(!Number.isFinite(start))return feedback('carnetFeedback',false,'Indica una hora correcta.');
+  let correct=0;
+  inputs.forEach(el=>{
+   const ideal=fmtTime(start+Number(el.dataset.minute));
+   if(show)el.value=ideal;
+   if(el.value===ideal)correct++;
+  });
+  feedback('carnetFeedback',correct===inputs.length,show?'Solución rellenada. Revisa cada suma y prueba con otra hora.':correct+'/'+inputs.length+' horarios correctos. '+(correct===inputs.length?'¡Buen trabajo!':'Revisa también el reagrupamiento.'));
+  state.practice.carnet=inputs.map(e=>e.value);persist();
+ }
+ if(state.practice.start)$('startTime').value=state.practice.start;
+ if(state.practice.dorsal)$('dorsal').value=state.practice.dorsal;
+ if(Array.isArray(state.practice.carnet))inputs.forEach((el,i)=>el.value=state.practice.carnet[i]||'');
+ $('startTime').addEventListener('change',updateStart);
+ $('dorsal').addEventListener('change',()=>{state.practice.dorsal=$('dorsal').value;persist()});
+ $('checkCarnet').addEventListener('click',()=>carnet(false));
+ $('showCarnet').addEventListener('click',()=>carnet(true));
+ $('resetCarnet').addEventListener('click',()=>{inputs.forEach(el=>el.value='');$('carnetFeedback').textContent='';state.practice.carnet=[];persist()});
+ inputs.forEach(el=>el.addEventListener('change',()=>{state.practice.carnet=inputs.map(e=>e.value);persist()}));
+ updateStart();
+ const BANK=[
+{id:"q01",topic:"Calibración",q:"La organización mide 6,269 km y el coche indica 6,207 km. ¿Cómo calculas el factor?",a:["6,269 ÷ 6,207","6,207 ÷ 6,269","6,269 × 6,207"],c:1,e:"Para el factor de la app dividimos la lectura del coche entre la distancia oficial."},
+{id:"q02",topic:"Calibración",q:"Con factor ficticio 0,990, ¿qué REF corresponde a DIS 5,000 km?",a:["5,050 km","4,950 km","5,000 km"],c:1,e:"5,000 × 0,990 = 4,950 km."},
+{id:"q03",topic:"Calibración",q:"¿Cuántos metros menos marca el coche por cada kilómetro oficial con factor ficticio 0,990?",a:["1 m","10 m","100 m"],c:1,e:"La diferencia es 1 %: 10 m por km. A los 10 km oficiales son 100 m."},
+{id:"q04",topic:"Calibración",q:"Ida y vuelta ofrecen factores muy diferentes. ¿Qué haces?",a:["Usar la cifra mayor sin revisar","Repetir las mediciones y contrastar referencias","Sumar las dos distancias oficiales"],c:1,e:"Primero se revisan ambos recorridos. El documento de Astur Classic indica priorizar la ida en caso de duda."},
+{id:"q05",topic:"Odómetro",q:"El odómetro original avanza de 100 en 100 m. ¿Qué implica para la REF calculada?",a:["Que no sirve de nada calibrar","Que REF es una previsión y hay que reconocer también el cruce y sus señales","Que siempre podremos leer el metro exacto"],c:1,e:"La referencia calculada es útil, pero la lectura real puede ser más gruesa. Hay que confirmar con el rutómetro."},
+{id:"q06",topic:"Rutómetro",q:"En una viñeta, TOTAL 1,808 km y PARCIAL 0,633 km. ¿Qué es TOTAL?",a:["Lo recorrido desde el último origen de medida","Lo que queda hasta la meta","Lo recorrido desde la viñeta anterior"],c:0,e:"TOTAL es la distancia oficial acumulada desde el último origen de medida; PARCIAL cuenta desde la viñeta anterior."},
+{id:"q07",topic:"Rutómetro",q:"En una viñeta del roadbook, ¿qué indica la flecha principal?",a:["La dirección que debemos seguir","La carretera de la que venimos","El límite de velocidad"],c:0,e:"El punto negro representa nuestro acceso; la flecha señala por dónde salir del cruce."},
+{id:"q08",topic:"Rutómetro",q:"La viñeta indica 1,175 km y factor ficticio 0,990. ¿Qué REF aproximada debemos anotar?",a:["1,163 km","1,187 km","0,990 km"],c:0,e:"1,175 × 0,990 = 1,16325 km, que redondeado a tres decimales es 1,163 km."},
+{id:"q09",topic:"Rutómetro",q:"¿Qué ayuda a distinguir dos cruces cercanos?",a:["Solo el color del coche anterior","El dibujo, las señales y la distancia prevista","Elegir siempre la vía principal"],c:1,e:"Las referencias de la viñeta son tan importantes como la distancia, sobre todo con un odómetro poco preciso."},
+{id:"q10",topic:"Rutómetro",q:"En el TC1, la meta de regularidad está a 7,640 km y el siguiente reinicio a 9,972 km. ¿Qué haces en el enlace?",a:["Poner a cero en la meta","Seguir contando hasta el siguiente origen indicado","Ignorar el rutómetro"],c:1,e:"La medida continúa durante el enlace. En la salida del TC2, a 9,972 km, comienza una cuenta nueva desde 0,000."},
+{id:"q11",topic:"Rutómetro",q:"¿Qué significa DIST. REG. 8,797 en la viñeta de 1,175 km del TC1?",a:["Quedan 8,797 km hasta el siguiente reinicio de este evento","El coche debería marcar 8,797 km","La velocidad media son 8,797 km/h"],c:0,e:"El bloque de medida termina en 9,972 km. 9,972 − 1,175 = 8,797 km pendientes."},
+{id:"q12",topic:"Seguridad",q:"No reconocéis el cruce que aparece en el rutómetro. ¿Cuál es la opción adecuada?",a:["Girar por intuición","Acelerar para no perder segundos","Parar en un lugar seguro y permitido, revisar y continuar"],c:2,e:"Equivocarse de ruta puede perjudicar mucho más que comprobar la viñeta con calma y seguridad."},
+{id:"q13",topic:"Horarios",q:"Sales al TC1 a las 09:00. El carnet indica +19 min hasta TC2. ¿Cuál es la hora teórica de TC2?",a:["09:19","09:37","09:56"],c:0,e:"La hora teórica de TC2 es 09:00 + 19 min = 09:19."},
+{id:"q14",topic:"Horarios",q:"Si TC2 es a las 09:19 y hay +37 minutos hasta TC3, ¿cuál es TC3?",a:["09:37","09:56","10:19"],c:1,e:"09:19 + 37 min = 09:56."},
+{id:"q15",topic:"Cronometraje",q:"En la salida del TC2, ¿cuándo se arranca el cronómetro del tramo?",a:["Al terminar el TC1","En la hora de salida asignada del TC2","En cuanto se recibe el carnet"],c:1,e:"El cronómetro del tramo se prepara a cero y se inicia a la hora asignada de la salida; el reloj de hora oficial continúa funcionando."}
+];
+ const seenCount=()=>BANK.filter(q=>state.questions[q.id]?.n>0).length;
+ const shuffle=items=>{let a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const stats=()=>{
+   $('seenCount').textContent=seenCount();
+   const v=state.lastScore;
+   $('lastScore').textContent=v==null?'—':(typeof v==='number'?v+'/5':v.points+'/'+v.total);
+   $('retryMisses').disabled=!BANK.some(q=>state.questions[q.id]?.wrong>0);
+ };
+ const newTest=(missed=false)=>{
+  const unseen=shuffle(BANK.filter(q=>!(state.questions[q.id]?.n>0))),
+        failed=shuffle(BANK.filter(q=>state.questions[q.id]?.wrong>0)),
+        seen=shuffle(BANK.filter(q=>state.questions[q.id]?.n>0));
+  const chosen=[];
+  for(const arr of missed?[failed]:[unseen.slice(0,3),failed.slice(0,2),unseen,failed,seen]){
+   for(const q of arr){if(chosen.length===5)break;if(!chosen.find(x=>x.id===q.id))chosen.push(q)}
+   if(chosen.length===5)break;
+  }
+  if(!chosen.length){$('quizArea').textContent='No tienes preguntas falladas. Puedes hacer un test nuevo.';return}
+  state.activeQuiz={ids:chosen.map(q=>q.id),index:0,answers:{},finished:false};
+  persist();renderQuiz();
+ };
+ const renderQuiz=()=>{
+  const box=$('quizArea'),quiz=state.activeQuiz;
+  if(!quiz){box.innerHTML='<p>Pulsa «Nuevo test» para practicar cinco preguntas. Puedes entrar directamente sin completar las lecciones.</p>';return}
+  const qs=quiz.ids.map(id=>BANK.find(q=>q.id===id)).filter(Boolean);
+  if(!qs.length){state.activeQuiz=null;persist();return renderQuiz()}
+  if(quiz.finished){
+   const points=qs.filter(q=>quiz.answers[q.id]===q.c).length;
+   box.innerHTML='<div class="kicker">Resultado</div><h2>'+points+'/'+qs.length+' aciertos</h2><p>'+(points===qs.length?'¡Muy bien!':'Prueba otra vez para repasar lo que necesitas.')+'</p>'+qs.map((q,i)=>'<details class="details"><summary>'+(quiz.answers[q.id]===q.c?'✓ ':'↻ ')+(i+1)+'. '+q.q+'</summary><p>Respuesta correcta: <strong>'+q.a[q.c]+'</strong></p><p>'+q.e+'</p></details>').join('')+'<div class="form-actions"><button class="primary" id="anotherTest" type="button">Nuevo test</button></div>';
+   $('anotherTest').addEventListener('click',()=>newTest(false));return
+  }
+  const q=qs[quiz.index],v=quiz.answers[q.id],last=quiz.index===qs.length-1;
+  box.innerHTML='<div class="quiz-top"><span class="topic-chip">'+q.topic+'</span><span>Pregunta '+(quiz.index+1)+' de '+qs.length+'</span></div><h3 style="margin:16px 0">'+q.q+'</h3>'+
+  q.a.map((opt,i)=>'<label class="quiz-option"><input type="radio" name="quizOption" value="'+i+'" '+(v===i?'checked':'')+'><span>'+opt+'</span></label>').join('')+
+  '<div class="form-actions"><button class="outline" type="button" id="prevQuestion" '+(quiz.index===0?'disabled':'')+'>← Anterior</button><button class="primary" type="button" id="nextQuestion" '+(v===undefined?'disabled':'')+'>'+(last?'Corregir test':'Siguiente →')+'</button></div>';
+  box.querySelectorAll('[name=quizOption]').forEach(el=>el.addEventListener('change',()=>{quiz.answers[q.id]=Number(el.value);persist();renderQuiz()}));
+  $('prevQuestion').addEventListener('click',()=>{quiz.index--;persist();renderQuiz()});
+  $('nextQuestion').addEventListener('click',()=>{
+   if(quiz.answers[q.id]===undefined)return;
+   if(!last){quiz.index++;persist();renderQuiz();return}
+   quiz.finished=true;
+   const points=qs.filter(q=>quiz.answers[q.id]===q.c).length;
+   state.lastScore={points,total:qs.length};
+   qs.forEach(q=>{const st=state.questions[q.id]||{n:0,wrong:0,correct:0};st.n++;if(quiz.answers[q.id]===q.c){st.correct++;st.wrong=0}else st.wrong++;state.questions[q.id]=st});
+   persist();stats();renderQuiz();
+  });
+ };
+ $('newTest').addEventListener('click',()=>newTest(false));
+ $('retryMisses').addEventListener('click',()=>newTest(true));
+ $('clearProgress').addEventListener('click',()=>{
+  if(!confirm('¿Borrar las respuestas, las prácticas y el progreso de este módulo en este navegador?'))return;
+  state.practice={};state.questions={};state.lastScore=null;state.activeQuiz=null;
+  persist();stats();renderQuiz();
+ });
+ stats();renderQuiz();
+}
+})();
+</script></body>
+</html>

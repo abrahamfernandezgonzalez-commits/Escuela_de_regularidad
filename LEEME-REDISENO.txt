@@ -1,0 +1,47 @@
+ESCUELA DE REGULARIDAD · CLUB ASTUR CLASSIC
+REDISEÑO VISUAL (PORTADA Y PRÁCTICAS) · 03/12/2026
+
+QUÉ INCLUYE
+- index.html: nueva portada editorial con logo, fotografía ilustrativa,
+  accesos a curso, prácticas y generador.
+- escuela-estilos.css: diseño web unificado para portada y las 3 fichas.
+- assets/: fotografía ilustrativa de un clásico, fotografías y extractos
+  de los PDF originales del club. Los gráficos anteriores se conservan.
+- curso/: el curso básico con sus 17 temas, sin modificar lecciones.
+- practicas/: las tres páginas explicativas y sus PDF completos.
+- herramientas/: el generador v7 sin modificaciones a sus cálculos;
+  añadido solamente acceso «Volver a la escuela».
+
+CAMBIOS RESPECTO A LA VERSIÓN ANTERIOR
+- Logo oficial grande en el encabezado (no como miniatura aislada).
+- Fotografía de portada ilustrativa: es imagen generada y NO pretende
+  mostrar un coche o una prueba concretos de Club Astur Classic.
+  Puede sustituirse por una foto real del club cuando se disponga
+  de una imagen con permiso para publicarla.
+- Portada con jerarquía clara, contraste, color verde de identidad
+  y acentos de lima, fotografías y documentos reales en prácticas.
+- Diseñado para ordenador y móvil, sin dependencias externas.
+- Sin formulario de usuarios ni estadísticas: pendientes para otra fase.
+
+PUBLICAR EN GITHUB PAGES
+1. Descomprimir el ZIP.
+2. En la raíz del repositorio Escuela_de_regularidad, reemplazar/subir
+   TODO lo que hay dentro de esta carpeta, incluido index.html,
+   escuela-estilos.css y las carpetas assets/, curso/, practicas/
+   y herramientas/. No subir el ZIP como único archivo.
+3. En Settings > Pages, publicar main / (root) como ya tenías.
+4. La dirección del proyecto seguirá siendo
+   https://abrahamfernandezgonzalez-commits.github.io/Escuela_de_regularidad/
+5. Los antiguos tema-XX.html que queden en la raíz podrán eliminarse
+   después, cuando se compruebe que los de /curso funcionan.
+
+PROGRESO Y USO
+- El progreso del curso permanece en el almacenamiento local del navegador.
+- No se solicita registro, ni se guardan contactos personales.
+- No hay cambios en los cálculos del generador de tablas.
+
+COMPROBACIONES
+- 23 archivos HTML y 260 referencias locales contrastadas, sin rutas rotas.
+- Vista previa con Chromium en ordenador 1440 px y móvil 390 px:
+  sin errores JavaScript, sin desbordamientos horizontales, imágenes cargadas.
+- Conviene realizar una última prueba desde GitHub Pages al publicarlo.

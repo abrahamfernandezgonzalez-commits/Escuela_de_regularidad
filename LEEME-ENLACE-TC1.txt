@@ -1,0 +1,16 @@
+CLUB ASTUR CLASSIC - CORRECCIÓN DEL ENLACE POSTERIOR AL TC1
+
+El PDF de prácticas disponible termina en el km 7,640 (meta TC1).
+La cabecera indica 9,972 km para el conjunto TC1 + enlace; la diferencia
+es 2,332 km del enlace hacia TC2, cuyo rutómetro NO forma parte
+de la documentación de práctica.
+
+Archivos modificados:
+ - practicas/tramo-practica.html
+ - curso/tema-09-rutometro.html
+ - curso/tema-12-enlaces-controles.html
+ - curso/tema-15-navegar-sin-agobios.html
+
+Para actualizar en GitHub: descomprimir y sustituir estos cuatro archivos
+respetando las mismas rutas/carpetas. No cargar el ZIP sin descomprimir.
+La web publicada no se ha modificado automáticamente.
