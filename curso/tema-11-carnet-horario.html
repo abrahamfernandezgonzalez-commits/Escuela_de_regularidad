@@ -133,14 +133,17 @@ main{max-width:1110px}
 .clock-countdown{font-size:clamp(2.15rem,6vw,3.8rem);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:.035em;margin:12px}
 @media(prefers-reduced-motion:reduce){.clock-display{transition:none}}
 </style>
-
 <style id="escuela-return-style">
 .escuela-return{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eff8f1;border-bottom:1px solid #c8dfd0;padding:7px max(16px,calc((100vw - 1100px)/2));font:700 12px system-ui,sans-serif;color:#345c45}
 .escuela-return a{color:#075b3e;text-decoration:none;border:1px solid #b2d8be;background:#fff;border-radius:6px;padding:5px 9px}
 .escuela-return a:hover{text-decoration:underline}
 @media(max-width:500px){.escuela-return span{display:none}}
 </style>
-</head>
+<style>
+#carnetTable input[data-minute],#startTime{font-variant-numeric:tabular-nums;min-width:94px;
+max-width:130px;letter-spacing:.025em;padding:11px 9px;border-radius:8px;font-size:1rem}
+#carnetTable input[data-minute]:focus,#startTime:focus{outline:2px solid #087349;outline-offset:1px}
+</style></head>
 <body data-chapter="11" data-split="true">
 <div class="escuela-return"><a href="../index.html">← Escuela de Regularidad</a><span>01 · Curso básico · 17 temas</span></div>
 <a class="skip" href="#contenido">Ir al contenido del curso</a><div class="course-fixed-top" id="course-fixed-top">
@@ -186,7 +189,7 @@ main{max-width:1110px}
 <div>
 <div class="callout"><strong>Ejemplo:</strong> si sales al TC1 a las 09:00 y hasta el TC2 hay <strong>19 minutos</strong>, tu hora teórica en TC2 será <strong>09:19</strong>. Para TC3, sumas otros 37 minutos: <strong>09:56</strong>.</div>
 <p>Este carnet real incluye un reagrupamiento y siete tramos. Para practicar solo inventamos la <strong>hora inicial</strong>; los intervalos son los del documento.</p>
-<div class="warn"><strong>Hora oficial ≠ cronómetro de tramo.</strong> El reloj del RT3 se sincroniza con la hora oficial que indique la organización. El cronómetro mide el tiempo desde la salida de cada tramo y se prepara a cero antes de arrancar. Las funciones concretas del reloj dependen del modelo.</div>
+<div class="warn"><strong>Hora oficial ≠ cronómetro de tramo.</strong> El reloj del cronómetro dual (como el RT3 Rally) se sincroniza con la hora oficial que indique la organización. El cronómetro mide el tiempo desde la salida de cada tramo y se prepara a cero antes de arrancar. Las funciones concretas del reloj dependen del modelo.</div>
 <p class="mini">Las instrucciones particulares del rally determinan cómo se realizan las presentaciones y controles. Aquí practicamos el cálculo de las horas teóricas, no las penalizaciones o procedimientos específicos de control.</p>
 </div>
 <figure class="figure carnet-img"><button aria-label="Ampliar el carnet horario de ejemplo de Astur Classic" class="image-button" data-image="carnet" type="button"><img alt="Carnet de control real con secciones, tramos TC1 a TC7 y tiempos entre sucesivos puntos: 19, 37, 30, 22, 30, 20, 22, 37 y 38 minutos" loading="lazy" src="assets/img-75c6e1dad106.jpg"/></button><figcaption>Carnet horario de un rally de Astur Classic. Pulsa para ampliarlo.</figcaption></figure>
@@ -195,54 +198,53 @@ main{max-width:1110px}
 <div class="exercise">
 <div class="kicker">Ejercicio interactivo: rellena el carnet</div>
 <h3>Te asignan salida al TC1 a las <span id="startHeading">09:00</span></h3>
-<div class="form-row two"><div><label for="startTime">Hora ficticia de salida del TC1</label><input id="startTime" step="60" type="time" value="09:00"/></div><div><label for="dorsal">Dorsal (opcional)</label><input id="dorsal" maxlength="4" placeholder="Ej. 25" type="text"/></div></div>
+<div class="form-row two"><div><label for="startTime">Hora ficticia de salida del TC1</label><input autocomplete="off" id="startTime" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text" value="09:00"/></div><div><label for="dorsal">Dorsal (opcional)</label><input id="dorsal" maxlength="4" placeholder="Ej. 25" type="text"/></div></div>
 <p class="mini" style="margin-top:9px">Puedes cambiar la hora de partida para repetir el ejercicio. Todas las demás horas deben calcularse a partir de esta.</p>
-<div class="table-scroll" style="margin-top:15px"><table id="carnetTable">
+<p class="mini">Escribe las horas como 09:19 (dos cifras para la hora y dos para los minutos). También puedes introducir 0919; se convertirá en 09:19 al salir del campo.</p><div class="table-scroll" style="margin-top:15px"><table id="carnetTable">
 <thead><tr><th>Punto</th><th>Tiempo añadido</th><th>Tu hora calculada</th></tr></thead>
 <tbody>
 <tr><td>TC1 · Alpe Distribuciones</td><td>Inicio</td><td><span id="firstStart">09:00</span></td></tr>
-<tr><td>TC2 · VF Autohouse</td><td>+19 min</td><td><input aria-label="Hora de TC2" data-minute="19" type="time"/></td></tr>
-<tr><td>TC3 · La Figarona</td><td>+37 min</td><td><input aria-label="Hora de TC3" data-minute="56" type="time"/></td></tr>
-<tr><td>TC4 · Olsangraf</td><td>+30 min</td><td><input aria-label="Hora de TC4" data-minute="86" type="time"/></td></tr>
-<tr><td>Entrada reagrupamiento</td><td>+22 min</td><td><input aria-label="Hora de entrada al reagrupamiento" data-minute="108" type="time"/></td></tr>
-<tr><td>Salida reagrupamiento</td><td>+30 min</td><td><input aria-label="Hora de salida del reagrupamiento" data-minute="138" type="time"/></td></tr>
-<tr><td>TC5 · Recambios Siero</td><td>+20 min</td><td><input aria-label="Hora de TC5" data-minute="158" type="time"/></td></tr>
-<tr><td>TC6 · ARM Racing</td><td>+22 min</td><td><input aria-label="Hora de TC6" data-minute="180" type="time"/></td></tr>
-<tr><td>TC7 · Dis. Penouta</td><td>+37 min</td><td><input aria-label="Hora de TC7" data-minute="217" type="time"/></td></tr>
-<tr><td>Fin de rallye</td><td>+38 min</td><td><input aria-label="Hora final" data-minute="255" type="time"/></td></tr>
+<tr><td>TC2 · VF Autohouse</td><td>+19 min</td><td><input aria-label="Hora de TC2" autocomplete="off" data-minute="19" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>TC3 · La Figarona</td><td>+37 min</td><td><input aria-label="Hora de TC3" autocomplete="off" data-minute="56" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>TC4 · Olsangraf</td><td>+30 min</td><td><input aria-label="Hora de TC4" autocomplete="off" data-minute="86" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>Entrada reagrupamiento</td><td>+22 min</td><td><input aria-label="Hora de entrada al reagrupamiento" autocomplete="off" data-minute="108" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>Salida reagrupamiento</td><td>+30 min</td><td><input aria-label="Hora de salida del reagrupamiento" autocomplete="off" data-minute="138" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>TC5 · Recambios Siero</td><td>+20 min</td><td><input aria-label="Hora de TC5" autocomplete="off" data-minute="158" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>TC6 · ARM Racing</td><td>+22 min</td><td><input aria-label="Hora de TC6" autocomplete="off" data-minute="180" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>TC7 · Dis. Penouta</td><td>+37 min</td><td><input aria-label="Hora de TC7" autocomplete="off" data-minute="217" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
+<tr><td>Fin de rallye</td><td>+38 min</td><td><input aria-label="Hora final" autocomplete="off" data-minute="255" inputmode="numeric" maxlength="5" placeholder="hh:mm" type="text"/></td></tr>
 </tbody>
 </table></div>
 <div class="form-actions"><button class="primary" id="checkCarnet" type="button">Comprobar horarios</button><button class="outline" id="showCarnet" type="button">Rellenar con la solución</button><button class="ghost" id="resetCarnet" type="button">Volver a empezar</button></div>
 <div aria-live="polite" class="feedback" id="carnetFeedback" role="status"></div>
 </div>
-
 <div class="panel" id="reloj-rally">
-  <div class="kicker">Práctica · sincroniza tu cronómetro</div>
-  <h2>Ensaya la puesta en hora antes del rally</h2>
-  <p>En un rally, la <strong>hora oficial es la que marca la organización</strong>. Aquí puedes entrenar a poner tu cronómetro dual en hora y practicar una autosalida. No confundas este reloj de internet con la referencia oficial del evento.</p>
-  <div class="rally-clock">
-    <div class="clock-source" id="clockSource">Aún sin sincronizar</div>
-    <div class="clock-display" id="clockDisplay" aria-label="Hora de la práctica">--:--:--<span class="clock-ms">.---</span></div>
-    <div class="clock-zone">Hora de Asturias · Europe/Madrid</div>
-    <div class="clock-info" id="clockInfo" role="status" aria-live="polite">Pulsa «Sincronizar por internet» para obtener una referencia, o «Practicar sin conexión» para ensayar con el reloj de tu dispositivo.</div>
-    <div class="form-actions">
-      <button class="primary" id="syncOnlineClock" type="button">Sincronizar por internet</button>
-      <button class="outline" id="demoLocalClock" type="button">Practicar sin conexión</button>
-    </div>
-    <div class="clock-exercise" id="clockExercise" hidden>
-      <h3>Tu próxima autosalida de práctica</h3>
-      <p>Prepara tu RT3 con la hora de referencia. Pulsa el botón para practicar una salida al inicio del <strong>próximo minuto exacto</strong>. Cuando llegue a cero, arranca el crono como si empezara el tramo.</p>
-      <div class="clock-countdown" id="clockCountdown">—</div>
-      <button class="primary" id="clockStartPractice" type="button">Preparar la siguiente salida</button>
-      <div class="clock-info" id="clockPracticeInfo" aria-live="polite">Comprueba los segundos antes de arrancar.</div>
-    </div>
-  </div>
-  <p class="mini"><strong>Precisión:</strong> el servicio horario de internet está sincronizado con servidores de tiempo, pero la latencia de red y la pantalla del dispositivo pueden producir desfases. No garantiza exactitud a la décima de segundo. Para un rally real sincroniza siempre tu equipo con el reloj oficial facilitado por la organización. Si no hay internet, el reloj del dispositivo es solo una simulación.</p>
+<div class="kicker">Práctica · sincroniza tu cronómetro</div>
+<h2>Ensaya la puesta en hora antes del rally</h2>
+<p>En un rally, la <strong>hora oficial es la que marca la organización</strong>. Aquí puedes entrenar a poner tu cronómetro dual en hora y practicar una autosalida. No confundas este reloj de internet con la referencia oficial del evento.</p>
+<div class="rally-clock">
+<div class="clock-source" id="clockSource">Aún sin sincronizar</div>
+<div aria-label="Hora de la práctica" class="clock-display" id="clockDisplay">--:--:--<span class="clock-ms">.---</span></div>
+<div class="clock-zone">Hora de Asturias · Europe/Madrid</div>
+<div aria-live="polite" class="clock-info" id="clockInfo" role="status">Pulsa «Sincronizar por internet» para obtener una referencia, o «Practicar sin conexión» para ensayar con el reloj de tu dispositivo.</div>
+<div class="form-actions">
+<button class="primary" id="syncOnlineClock" type="button">Sincronizar por internet</button>
+<button class="outline" id="demoLocalClock" type="button">Practicar sin conexión</button>
+</div>
+<div class="clock-exercise" hidden="" id="clockExercise">
+<h3>Tu próxima autosalida de práctica</h3>
+<p>Prepara tu cronómetro dual con la hora de referencia. Pulsa el botón para practicar una salida al inicio del <strong>próximo minuto exacto</strong>. Cuando llegue a cero, arranca el crono como si empezara el tramo.</p>
+<div class="clock-countdown" id="clockCountdown">—</div>
+<button class="primary" id="clockStartPractice" type="button">Preparar la siguiente salida</button>
+<div aria-live="polite" class="clock-info" id="clockPracticeInfo">Comprueba los segundos antes de arrancar.</div>
+</div>
+</div>
+<p class="mini"><strong>Precisión:</strong> el servicio horario de internet está sincronizado con servidores de tiempo, pero la latencia de red y la pantalla del dispositivo pueden producir desfases. No garantiza exactitud a la décima de segundo. Para un rally real sincroniza siempre tu equipo con el reloj oficial facilitado por la organización. Si no hay internet, el reloj del dispositivo es solo una simulación.</p>
 </div>
 <div class="panel">
 <h3>Antes de ponerte en marcha</h3>
 <div class="step"><div class="number">✓</div><div>Ten a mano la hora del siguiente punto, el carnet y la viñeta de salida correspondiente.</div></div>
-<div class="step"><div class="number">✓</div><div>Comprueba que el RT3 muestra la hora oficial y que el cronómetro de tramo está listo a cero.</div></div>
+<div class="step"><div class="number">✓</div><div>Comprueba que el cronómetro dual muestra la hora oficial y que el cronómetro de tramo está listo a cero.</div></div>
 <div class="step"><div class="number">✓</div><div>Al llegar al punto exacto de inicio, reinicia el odómetro y avisa a tu copiloto. A la hora asignada arranca el crono y comenzad el recorrido.</div></div>
 <div class="step"><div class="number">✓</div><div>Recuerda: el itinerario y la seguridad mandan. No intentes recuperar una equivocación tomando riesgos.</div></div>
 </div>
@@ -457,7 +459,8 @@ if(ch===10){
 }
 if(ch===11){
  const fmtTime=m=>{m=(m%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
- const parseTime=s=>{if(!/^\d{2}:\d{2}$/.test(s))return NaN;const[h,m]=s.split(':').map(Number);return h<24&&m<60?h*60+m:NaN};
+ const normalizarHora=s=>{const t=String(s||"").trim();let m=t.match(/^(\d{1,2}):(\d{1,2})$/)||t.match(/^(\d{2})(\d{2})$/);if(!m)return "";const h=Number(m[1]),min=Number(m[2]);return h<24&&min<60?String(h).padStart(2,"0")+":"+String(min).padStart(2,"0"):"";};
+ const parseTime=s=>{const t=normalizarHora(s);if(!t)return NaN;const[h,m]=t.split(":").map(Number);return h*60+m};
  const inputs=[...document.querySelectorAll('#carnetTable input[data-minute]')];
  function updateStart(){
   $('startHeading').textContent=$('startTime').value||'—';
@@ -471,7 +474,7 @@ if(ch===11){
   inputs.forEach(el=>{
    const ideal=fmtTime(start+Number(el.dataset.minute));
    if(show)el.value=ideal;
-   if(el.value===ideal)correct++;
+   if(parseTime(el.value)===parseTime(ideal))correct++;
   });
   feedback('carnetFeedback',correct===inputs.length,show?'Solución rellenada. Revisa cada suma y prueba con otra hora.':correct+'/'+inputs.length+' horarios correctos. '+(correct===inputs.length?'¡Buen trabajo!':'Revisa también el reagrupamiento.'));
   state.practice.carnet=inputs.map(e=>e.value);persist();
@@ -479,12 +482,12 @@ if(ch===11){
  if(state.practice.start)$('startTime').value=state.practice.start;
  if(state.practice.dorsal)$('dorsal').value=state.practice.dorsal;
  if(Array.isArray(state.practice.carnet))inputs.forEach((el,i)=>el.value=state.practice.carnet[i]||'');
- $('startTime').addEventListener('change',updateStart);
+ $('startTime').addEventListener('change',()=>{const value=normalizarHora($('startTime').value);if(value)$('startTime').value=value;updateStart()});
  $('dorsal').addEventListener('change',()=>{state.practice.dorsal=$('dorsal').value;persist()});
  $('checkCarnet').addEventListener('click',()=>carnet(false));
  $('showCarnet').addEventListener('click',()=>carnet(true));
  $('resetCarnet').addEventListener('click',()=>{inputs.forEach(el=>el.value='');$('carnetFeedback').textContent='';state.practice.carnet=[];persist()});
- inputs.forEach(el=>el.addEventListener('change',()=>{state.practice.carnet=inputs.map(e=>e.value);persist()}));
+ inputs.forEach(el=>el.addEventListener('change',()=>{const v=normalizarHora(el.value);if(v)el.value=v;state.practice.carnet=inputs.map(e=>e.value);persist()}));
  updateStart();
  const BANK=[
 {id:"q01",topic:"Calibración",q:"La organización mide 6,269 km y el coche indica 6,207 km. ¿Cómo calculas el factor?",a:["6,269 ÷ 6,207","6,207 ÷ 6,269","6,269 × 6,207"],c:1,e:"Para el factor de la app dividimos la lectura del coche entre la distancia oficial."},
@@ -496,7 +499,7 @@ if(ch===11){
 {id:"q07",topic:"Rutómetro",q:"En una viñeta del roadbook, ¿qué indica la flecha principal?",a:["La dirección que debemos seguir","La carretera de la que venimos","El límite de velocidad"],c:0,e:"El punto negro representa nuestro acceso; la flecha señala por dónde salir del cruce."},
 {id:"q08",topic:"Rutómetro",q:"La viñeta indica 1,175 km y factor ficticio 0,990. ¿Qué REF aproximada debemos anotar?",a:["1,163 km","1,187 km","0,990 km"],c:0,e:"1,175 × 0,990 = 1,16325 km, que redondeado a tres decimales es 1,163 km."},
 {id:"q09",topic:"Rutómetro",q:"¿Qué ayuda a distinguir dos cruces cercanos?",a:["Solo el color del coche anterior","El dibujo, las señales y la distancia prevista","Elegir siempre la vía principal"],c:1,e:"Las referencias de la viñeta son tan importantes como la distancia, sobre todo con un odómetro poco preciso."},
-{id:"q10",topic:"Rutómetro",q:"En el TC1, la meta de regularidad está a 7,640 km y el siguiente reinicio a 9,972 km. ¿Qué haces en el enlace?",a:["Poner a cero en la meta","Seguir contando hasta el siguiente origen indicado","Ignorar el rutómetro"],c:1,e:"La medida continúa durante el enlace. En la salida del TC2, a 9,972 km, comienza una cuenta nueva desde 0,000."},
+{id:"q10",topic:"Rutómetro",q:"El PDF del TC1 termina en la meta, a 7,640 km, pero el total del recorrido indica 9,972 km. ¿Puedes navegar el enlace al TC2 solo con este documento?",a:["Sí, basta con conocer su distancia","No, faltan las viñetas del enlace","Sí, usando solo la tabla de tiempos"],c:1,e:"Conocemos que restan 2,332 km de enlace, pero sus indicaciones de navegación no están disponibles en esta práctica."},
 {id:"q11",topic:"Rutómetro",q:"¿Qué significa DIST. REG. 8,797 en la viñeta de 1,175 km del TC1?",a:["Quedan 8,797 km hasta el siguiente reinicio de este evento","El coche debería marcar 8,797 km","La velocidad media son 8,797 km/h"],c:0,e:"El bloque de medida termina en 9,972 km. 9,972 − 1,175 = 8,797 km pendientes."},
 {id:"q12",topic:"Seguridad",q:"No reconocéis el cruce que aparece en el rutómetro. ¿Cuál es la opción adecuada?",a:["Girar por intuición","Acelerar para no perder segundos","Parar en un lugar seguro y permitido, revisar y continuar"],c:2,e:"Equivocarse de ruta puede perjudicar mucho más que comprobar la viñeta con calma y seguridad."},
 {id:"q13",topic:"Horarios",q:"Sales al TC1 a las 09:00. El carnet indica +19 min hasta TC2. ¿Cuál es la hora teórica de TC2?",a:["09:19","09:37","09:56"],c:0,e:"La hora teórica de TC2 es 09:00 + 19 min = 09:19."},

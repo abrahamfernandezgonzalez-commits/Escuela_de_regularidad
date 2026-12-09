@@ -124,7 +124,16 @@ main{max-width:1110px}
 .escuela-return a:hover{text-decoration:underline}
 @media(max-width:500px){.escuela-return span{display:none}}
 </style>
-</head>
+<style>
+.ac-return-card{max-width:980px;margin:18px auto 28px;padding:18px 22px;background:#eaf5ee;
+border:1px solid #bedac9;border-left:5px solid #087349;border-radius:12px;color:#153f2c}
+.ac-return-card strong{display:block;font-size:1.04rem;margin-bottom:5px}
+.ac-return-card p{margin:0 0 12px;line-height:1.5}
+.ac-return-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.ac-return-buttons a{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:8px;
+background:#075d3c;color:white;text-decoration:none;font-weight:750;border:1px solid #075d3c}
+.ac-return-buttons a:first-child{background:white;color:#075d3c}
+</style></head>
 <body data-chapter="10" data-split="true">
 <div class="escuela-return"><a href="../index.html">← Escuela de Regularidad</a><span>01 · Curso básico · 17 temas</span></div>
 <a class="skip" href="#contenido">Ir al contenido del curso</a><div class="course-fixed-top" id="course-fixed-top">
@@ -185,7 +194,7 @@ main{max-width:1110px}
 <h3>Calcula REF con el factor de tu coche</h3>
 <p>Escribe el factor que has calculado en el tema 6. Si no tienes todavía una medición propia, pulsa «Cargar factor ficticio» para ensayar el cálculo sin confundirlo con una calibración real.</p>
 <div class="form-row two" style="margin-top:12px">
-<div><label for="factorCruces">Factor de calibración que vas a practicar</label><input id="factorCruces" inputmode="decimal" type="text" placeholder="Tu factor (ej.: 0,990 es ficticio)"/></div>
+<div><label for="factorCruces">Factor de calibración que vas a practicar</label><input id="factorCruces" inputmode="decimal" placeholder="Tu factor (ej.: 0,990 es ficticio)" type="text"/></div>
 <div><label>Ejemplo de entrenamiento</label><button class="outline" id="demoFactor10" type="button">Cargar factor ficticio 0,990</button></div>
 </div>
 <p class="mini">Introduce kilómetros con tres decimales. Los cruces proceden de las viñetas 2, 3 y 5 del TC1. La referencia calculada es teórica: recuerda que el odómetro original puede saltar de 100 en 100 m.</p>
@@ -206,7 +215,14 @@ main{max-width:1110px}
 <p>Lo importante es no tomar un desvío por intuición. Confirma el dibujo, las señales y la siguiente referencia. Si hay dudas, deteneos en un lugar seguro y permitido, revisad juntos el rutómetro y continuad cuando tengáis claro el recorrido. Perder unos segundos suele ser preferible a perder el camino.</p>
 </div>
 </section>
-</main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
+<aside aria-label="Volver al curso" class="ac-return-card" hidden="" id="ac-regreso-auxiliar">
+<strong>Has abierto una actividad complementaria del tema 8</strong>
+<p>Para no saltarte apartados, vuelve al punto donde estabas o continúa con el siguiente: <b>Hora oficial</b>.</p>
+<div class="ac-return-buttons">
+<a href="tema-08-llegada-documentacion.html#rutometro">← Volver a la preparación del rutómetro</a>
+<a href="tema-08-llegada-documentacion.html#hora">Continuar tema 8 · Hora oficial →</a>
+</div>
+</aside></main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
 <div class="course-shell">
 <div class="course-bottom-caption"><span id="course-bottom-where">Tu recorrido</span><span id="course-bottom-num">1 / 4</span></div>
 <div class="course-bottom-buttons">
@@ -442,7 +458,7 @@ if(ch===11){
 {id:"q07",topic:"Rutómetro",q:"En una viñeta del roadbook, ¿qué indica la flecha principal?",a:["La dirección que debemos seguir","La carretera de la que venimos","El límite de velocidad"],c:0,e:"El punto negro representa nuestro acceso; la flecha señala por dónde salir del cruce."},
 {id:"q08",topic:"Rutómetro",q:"La viñeta indica 1,175 km y factor ficticio 0,990. ¿Qué REF aproximada debemos anotar?",a:["1,163 km","1,187 km","0,990 km"],c:0,e:"1,175 × 0,990 = 1,16325 km, que redondeado a tres decimales es 1,163 km."},
 {id:"q09",topic:"Rutómetro",q:"¿Qué ayuda a distinguir dos cruces cercanos?",a:["Solo el color del coche anterior","El dibujo, las señales y la distancia prevista","Elegir siempre la vía principal"],c:1,e:"Las referencias de la viñeta son tan importantes como la distancia, sobre todo con un odómetro poco preciso."},
-{id:"q10",topic:"Rutómetro",q:"En el TC1, la meta de regularidad está a 7,640 km y el siguiente reinicio a 9,972 km. ¿Qué haces en el enlace?",a:["Poner a cero en la meta","Seguir contando hasta el siguiente origen indicado","Ignorar el rutómetro"],c:1,e:"La medida continúa durante el enlace. En la salida del TC2, a 9,972 km, comienza una cuenta nueva desde 0,000."},
+{id:"q10",topic:"Rutómetro",q:"El PDF del TC1 termina en la meta, a 7,640 km, pero el total del recorrido indica 9,972 km. ¿Puedes navegar el enlace al TC2 solo con este documento?",a:["Sí, basta con conocer su distancia","No, faltan las viñetas del enlace","Sí, usando solo la tabla de tiempos"],c:1,e:"Conocemos que restan 2,332 km de enlace, pero sus indicaciones de navegación no están disponibles en esta práctica."},
 {id:"q11",topic:"Rutómetro",q:"¿Qué significa DIST. REG. 8,797 en la viñeta de 1,175 km del TC1?",a:["Quedan 8,797 km hasta el siguiente reinicio de este evento","El coche debería marcar 8,797 km","La velocidad media son 8,797 km/h"],c:0,e:"El bloque de medida termina en 9,972 km. 9,972 − 1,175 = 8,797 km pendientes."},
 {id:"q12",topic:"Seguridad",q:"No reconocéis el cruce que aparece en el rutómetro. ¿Cuál es la opción adecuada?",a:["Girar por intuición","Acelerar para no perder segundos","Parar en un lugar seguro y permitido, revisar y continuar"],c:2,e:"Equivocarse de ruta puede perjudicar mucho más que comprobar la viñeta con calma y seguridad."},
 {id:"q13",topic:"Horarios",q:"Sales al TC1 a las 09:00. El carnet indica +19 min hasta TC2. ¿Cuál es la hora teórica de TC2?",a:["09:19","09:37","09:56"],c:0,e:"La hora teórica de TC2 es 09:00 + 19 min = 09:19."},
@@ -506,5 +522,8 @@ if(ch===11){
  stats();renderQuiz();
 }
 })();
-</script></body>
+</script><script>(function(){
+const box=document.getElementById("ac-regreso-auxiliar");
+if(box && new URLSearchParams(location.search).get("origen")==="tema8") box.hidden=false;
+})();</script></body>
 </html>

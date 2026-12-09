@@ -294,8 +294,10 @@ button:disabled{opacity:.48;cursor:not-allowed}
 </div>
 <div class="warn">Cada prueba puede definir estas modalidades de forma diferente. Las explicaciones del rally y su reglamento indican qué se mide y cómo.</div>
 </article></section><section aria-labelledby="tab-practica" class="section" id="practica" role="tabpanel" tabindex="0"><article class="panel"><div class="kicker">Combinar referencia y cronómetro</div><h2>¿Vamos por delante o por detrás?</h2>
-<p>Un ejemplo con factor <strong>ficticio 0,990</strong>. En la fila DIS 1,175 (REF teórica 1,163) el tiempo ideal es <strong>01:28,1</strong>. Has alcanzado ese punto y el cronómetro marca <strong>01:30,1</strong>.</p>
-<div class="field-row"><div class="field-card"><label for="delta14">¿Cuántos segundos de diferencia hay?</label><input id="delta14" inputmode="decimal" placeholder="Ej.: 2,0" type="text"/></div><div class="field-card"><label for="status14">¿Cómo vamos respecto al ideal?</label><select id="status14"><option value="">Elige una respuesta</option><option value="antes">Adelantados</option><option value="despues">Retrasados</option><option value="exacto">A tiempo</option></select></div></div>
+<p>Un ejemplo con factor <strong>ficticio 0,990</strong> (en un rally debes calcular el de tu coche).
+En la fila DIS 1,175 (REF teórica 1,163), el tiempo ideal redondeado para esta práctica es <strong>01:28</strong>.
+Has llegado a ese punto cuando el cronómetro marca <strong>01:30</strong>.</p>
+<div class="field-row"><div class="field-card"><label for="delta14">¿Cuántos segundos de diferencia hay?</label><input id="delta14" inputmode="numeric" min="0" placeholder="Segundos" step="1" type="number"/></div><div class="field-card"><label for="status14">¿Cómo vamos respecto al ideal?</label><select id="status14"><option value="">Elige una respuesta</option><option value="antes">Adelantados</option><option value="despues">Retrasados</option><option value="exacto">A tiempo</option></select></div></div>
 <button class="primary" id="check14" type="button">Comprobar respuesta</button><div aria-live="polite" class="feedback" id="practice14Feedback"></div>
 <p class="small">Si hay que ajustar algo, hazlo solo en condiciones seguras y dentro de las normas de circulación. No se intenta recuperar tiempo a cualquier precio, especialmente en zonas habitadas.</p>
 </article></section>
@@ -347,7 +349,7 @@ function wireChoice(boxId,feedbackId,correct,incorrect){
  activate(decodeURIComponent(location.hash.slice(1)),false);
 })();
 
-document.getElementById('check14').addEventListener('click',()=>{const s=document.getElementById('delta14').value.trim().replace(',','.');const n=Number(s);const st=document.getElementById('status14').value;const ok=s!==''&&Math.abs(n-2)<0.051&&st==='despues';setFeedback('practice14Feedback',ok,ok?'Bien: llegas a ese punto 2,0 segundos después de lo ideal.':'01:30,1 − 01:28,1 = 2,0 segundos. Al pasar por esa distancia más tarde, vas retrasado.');});
+document.getElementById('check14').addEventListener('click',()=>{const s=document.getElementById('delta14').value.trim().replace(',','.');const n=Number(s);const st=document.getElementById('status14').value;const ok=s!==''&&Number.isInteger(n)&&n===2&&st==='despues';setFeedback('practice14Feedback',ok,ok?'Bien: llegas a ese punto 2 segundos después de lo ideal.':'01:30 − 01:28 = 2 segundos. Al pasar por esa distancia más tarde, vas retrasado.');});
 </script><script>
 (function(){
 "use strict";

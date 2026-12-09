@@ -1,0 +1,33 @@
+CLUB ASTUR CLASSIC - ACTUALIZACION PEDAGOGICA
+BASE: V03.5.rar facilitado por el club
+
+CAMBIOS
+- Tema 4: documentacion en 3 etapas (> 1 semana, semana del rally, dia del rally);
+  programa orientativo de Astur Classic sin fechas fijas.
+- Tema 8: aclaracion del parque cerrado y enlaces previos segun el rally;
+  entradas a lectura de vineta y cruces como actividades complementarias.
+- Temas 9 y 10: cuando se accede desde tema 8, aparece un retorno visible al
+  apartado original o al siguiente apartado del tema 8.
+- Tema 9: "Cronometro dual" en vez de "RT3 dual"; fotografias proporcionadas
+  del RT3 Rally y Big Digit, con explicacion sencilla.
+- Tema 3: penalizaciones con segundos completos, 1 segundo = 1 punto
+  solo en el ejemplo didactico; ejercicio con casillas vacias y prueba del bloque.
+- Tema 11: ejercicio de carnet horario con campos HH:MM escritos directamente
+  (admite 0919), sin selectores nativos dificiles; mas claridad sobre el reloj.
+- Tema 14: ejercicio de diferencias en segundos enteros sin pista en placeholder.
+- Tema 17: placeholders que ya no sugieren respuestas.
+- Tema 1: desplazamiento del coche fantasma de 1 en 1 segundo.
+- Temas 6/10/11: respuesta de repaso corregida sobre el enlace de 2,332 km:
+  no se dispone de las vinetas para navegarlo.
+
+INSTALACION
+1. Descomprime este ZIP. Copia los archivos y carpetas conservando su
+   estructura, especialmente las dos imagenes dentro de curso/assets/.
+2. En GitHub sustituye los archivos modificados con el mismo nombre.
+3. No cambies el index principal ni las otras secciones de la escuela.
+4. Si necesitas reemplazar todos los archivos, utiliza el ZIP completo.
+
+PRUEBAS REALIZADAS
+- Sintaxis JS validada; botones y ejercicios principales comprobados en navegador.
+- Verificadas las vistas de escritorio y movil de los temas 4, 9 y 11.
+- No se ha actualizado automaticamente tu repositorio publico.

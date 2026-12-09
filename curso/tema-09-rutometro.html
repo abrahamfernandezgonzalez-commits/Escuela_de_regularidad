@@ -124,7 +124,25 @@ main{max-width:1110px}
 .escuela-return a:hover{text-decoration:underline}
 @media(max-width:500px){.escuela-return span{display:none}}
 </style>
-</head>
+<style>
+.ac-return-card{max-width:980px;margin:18px auto 28px;padding:18px 22px;background:#eaf5ee;
+border:1px solid #bedac9;border-left:5px solid #087349;border-radius:12px;color:#153f2c}
+.ac-return-card strong{display:block;font-size:1.04rem;margin-bottom:5px}
+.ac-return-card p{margin:0 0 12px;line-height:1.5}
+.ac-return-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.ac-return-buttons a{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:8px;
+background:#075d3c;color:white;text-decoration:none;font-weight:750;border:1px solid #075d3c}
+.ac-return-buttons a:first-child{background:white;color:#075d3c}
+</style><style>
+  .ac-clock-example{margin:22px 0 0}
+  .ac-clock-photos{display:flex;gap:14px;align-items:stretch}
+  .ac-clock-photos>div{flex:1;background:#f1f6f1;border:1px solid #d5e5da;border-radius:12px;
+  padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+  .ac-clock-photos img{height:170px;width:100%;object-fit:contain}
+  .ac-clock-photos strong{color:#154a32}
+  .ac-clock-example figcaption{font-size:.87rem;color:#486457;margin-top:8px;line-height:1.45}
+  @media(max-width:540px){.ac-clock-photos img{height:120px}.ac-clock-photos>div{padding:9px}}
+  </style></head>
 <body data-chapter="9" data-split="true">
 <div class="escuela-return"><a href="../index.html">← Escuela de Regularidad</a><span>01 · Curso básico · 17 temas</span></div>
 <a class="skip" href="#contenido">Ir al contenido del curso</a><div class="course-fixed-top" id="course-fixed-top">
@@ -168,18 +186,23 @@ main{max-width:1110px}
 <p class="lead-text">No hace falta ser experto para disfrutar de un rally de regularidad. Como copiloto, tu primer trabajo es sencillo de explicar: <strong>saber cuál es el siguiente cruce, reconocerlo a tiempo y guiar al piloto por el camino correcto.</strong></p>
 <div class="callout"><strong>La idea principal:</strong> una velocidad media perfecta no sirve de mucho si tomamos la carretera equivocada. Primero aprendemos a navegar y después iremos afinando los tiempos.</div>
 <div class="grid3">
-<div class="stat"><span>Instrumentos</span><b>RT3 dual</b><small>Hora oficial y cronómetro del tramo</small></div>
+<div class="stat"><span>Instrumentos</span><b>Cronómetro dual</b><small>Un reloj para la hora oficial y un cronómetro para el tramo. RT3 es un ejemplo de modelo.</small></div>
 <div class="stat"><span>Distancia</span><b>Odómetro</b><small>El original del coche, normalmente de 100 en 100 m</small></div>
 <div class="stat"><span>Material</span><b>Papel y boli</b><small>Rutómetro, tablas y anotaciones</small></div>
 </div>
+<figure aria-label="Ejemplos de relojes de regularidad" class="ac-clock-example">
+<div class="ac-clock-photos">
+<div><img alt="Cronómetro dual RT3 Rally, con varios indicadores de tiempo" loading="lazy" src="assets/reloj-rt3-rally.webp"/><strong>RT3 Rally</strong></div>
+<div><img alt="Reloj dual Big Digit, con hora oficial y contador ascendente" loading="lazy" src="assets/reloj-big-digit.webp"/><strong>Big Digit</strong></div>
 </div>
+<figcaption>Dos ejemplos de relojes y cronómetros duales. No necesitas memorizar marcas: lo importante es consultar la hora oficial y medir el tiempo de tramo.</figcaption>
+</figure></div>
 <div class="panel">
 <h3>Qué aprenderás en este capítulo</h3>
 <div class="step"><div class="number">1</div><div><strong>Interpretar una viñeta.</strong> Saber por dónde entras, hacia dónde debes salir y qué señales te ayudan a confirmar el cruce.</div></div>
 <div class="step"><div class="number">2</div><div><strong>Leer las distancias.</strong> Distinguir distancia total y parcial, y entender que el cuentakilómetros del coche puede medir algo distinto.</div></div>
 <div class="step"><div class="number">3</div><div><strong>Anticipar los cruces.</strong> Fijarte en las viñetas cercanas, las señales y los cambios de página antes de llegar a ellos.</div></div>
 <div class="step"><div class="number">4</div><div><strong>Reconocer los reinicios.</strong> Comprender cómo continúa el kilometraje por los enlaces y dónde empieza una nueva cuenta a cero.</div></div>
-
 </div>
 </section>
 <section aria-hidden="true" aria-labelledby="title-rutometro" class="section" id="rutometro">
@@ -219,7 +242,14 @@ main{max-width:1110px}
 </div>
 </div>
 </section>
-</main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
+<aside aria-label="Volver al curso" class="ac-return-card" hidden="" id="ac-regreso-auxiliar">
+<strong>Has abierto una actividad complementaria del tema 8</strong>
+<p>Para no saltarte apartados, vuelve al punto donde estabas o continúa con el siguiente: <b>Hora oficial</b>.</p>
+<div class="ac-return-buttons">
+<a href="tema-08-llegada-documentacion.html#rutometro">← Volver a la preparación del rutómetro</a>
+<a href="tema-08-llegada-documentacion.html#hora">Continuar tema 8 · Hora oficial →</a>
+</div>
+</aside></main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
 <div class="course-shell">
 <div class="course-bottom-caption"><span id="course-bottom-where">Tu recorrido</span><span id="course-bottom-num">1 / 4</span></div>
 <div class="course-bottom-buttons">
@@ -351,5 +381,8 @@ let start=decodeURIComponent(location.hash.slice(1));
 if(!ids.includes(start))start=position();
 show(start,true);
 })();
-</script></body>
+</script><script>(function(){
+const box=document.getElementById("ac-regreso-auxiliar");
+if(box && new URLSearchParams(location.search).get("origen")==="tema8") box.hidden=false;
+})();</script></body>
 </html>
