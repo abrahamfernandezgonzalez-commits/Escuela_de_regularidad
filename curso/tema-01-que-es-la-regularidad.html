@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#123e30" name="theme-color"/>
+<title>Tema 1 · ¿Qué es un rally de regularidad? | Astur Classic</title>
+<style>
+:root{--forest:#0a503d;--forest2:#0d6b4d;--ink:#182923;--muted:#4e655c;--bg:#f1f5f0;--paper:#fff;--line:#d5e2d8;--soft:#eaf3ec;--gold:#e9bb62;--danger:#ad3438;--ok:#0b764d;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,input{font:inherit}
+button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eda942;outline-offset:3px}
+a{color:var(--forest)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.045em}h2{font-size:clamp(1.45rem,3.5vw,2.15rem);line-height:1.2;letter-spacing:-.025em;margin-bottom:12px}h3{font-size:1.1rem;margin-bottom:6px}
+p+p{margin-top:10px}small{font-size:.82rem}strong{font-weight:750}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;z-index:100;background:white;padding:12px}
+.hero{background:linear-gradient(110deg,#05281f,#0a563f 75%);color:white;padding:34px 20px 31px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:-90px;right:-100px;width:400px;height:400px;border:40px solid #ffffff0b;border-radius:50%;pointer-events:none}
+.hero-inner{max-width:1150px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-weight:800;letter-spacing:.13em;font-size:.73rem;text-transform:uppercase;color:#bce9cb}
+.hero p{max-width:690px;margin-top:13px;color:#d5eee0;font-size:1.02rem}
+.hero-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid #ffffff66;color:white;border-radius:100px;padding:5px 12px;font-size:.78rem;font-weight:700}
+.primary,.outline,.ghost{border:0;border-radius:10px;padding:11px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:#08734e;color:white}.primary:hover{background:#065c3f}
+.primary.light{background:#f5fff8;color:#0a563f}.primary.light:hover{background:#e0f5e8}
+.outline{background:#fff;border:1px solid #a9caba;color:var(--forest)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+nav{position:sticky;top:0;background:#fffefdeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+.nav-inner{max-width:1150px;padding:8px 16px;margin:auto;display:flex;gap:8px;overflow-x:auto}
+.nav-btn{white-space:nowrap;background:transparent;color:#466357;border:0;border-radius:8px;padding:9px 12px;font-size:.88rem;font-weight:700}
+.nav-btn[aria-current="page"]{background:var(--forest);color:white}
+main{max-width:1150px;margin:auto;padding:25px 16px 65px}
+.section{display:none;animation:fade .2s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.panel,.note,.exercise{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,3vw,28px);margin:15px 0}
+.panel.lead{border-top:5px solid #179464}
+.kicker{font-size:.73rem;color:var(--forest2);letter-spacing:.10em;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.lead-text{font-size:1.11rem;max-width:800px}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{background:var(--soft);padding:16px;border-radius:12px}
+.stat span{display:block;color:var(--muted);font-size:.82rem}.stat b{display:block;font-size:1.48rem;color:var(--forest);line-height:1.3}
+.callout{background:#e8f4eb;border-left:4px solid #0a794f;padding:15px 17px;border-radius:8px;margin:16px 0}
+.warn{background:#fff7e8;border-left:4px solid #d99a30;padding:15px 17px;border-radius:8px;margin:16px 0}
+.step{display:flex;align-items:flex-start;gap:13px;padding:14px 0}
+.step+.step{border-top:1px solid var(--line)}
+.number{min-width:30px;height:30px;background:var(--forest);border-radius:50%;display:flex;justify-content:center;align-items:center;color:white;font-weight:800}
+.figure{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.figure img{display:block;width:100%;height:auto;border-radius:5px}
+figcaption{font-size:.78rem;color:var(--muted);padding:9px 2px 0}
+.image-button{border:0;background:transparent;text-align:left;padding:0;width:100%}
+.image-button:focus-visible{outline:3px solid #eda942}
+input[type="number"],input[type="text"],input[type="time"]{border:1px solid #afc5b7;background:white;border-radius:9px;min-height:44px;padding:9px 11px;width:100%;color:var(--ink)}
+label{font-weight:700;display:block;margin-bottom:5px;font-size:.9rem}
+label span{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
+.form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.form-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big-formula{text-align:center;background:var(--forest);color:white;padding:19px;border-radius:12px;font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;margin:16px 0}
+.mini{font-size:.83rem;color:var(--muted)}
+.result{background:#f1f8f1;border:1px solid #c3dfcb;border-radius:12px;padding:16px;margin-top:12px}
+.result strong{color:#096443}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:650}
+.feedback:empty{display:none}
+.feedback.good{background:#e2f3e9;color:#0d5838}
+.feedback.bad{background:#fff0ed;color:#90312a}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dce7df;text-align:left;padding:11px 8px}
+th{color:var(--forest);background:#ecf5ee;font-size:.85rem}
+tbody tr:nth-child(even){background:#fafcf9}
+.table-scroll{overflow-x:auto}
+td input{min-width:90px;width:110px!important}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.timeline{display:flex;gap:5px;margin-top:16px;flex-wrap:wrap}
+.timeline-item{flex:1;min-width:130px;border:1px solid #c7dbce;border-radius:10px;background:#f9fcf8;padding:12px}
+.timeline-item span{display:block;font-size:.74rem;color:var(--muted)}.timeline-item strong{font-size:1.04rem}
+.inline-math{font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
+.km{font-variant-numeric:tabular-nums}
+.carnet-img{max-width:380px;margin:0 auto}.carnet-img img{width:100%}
+.details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+summary{font-weight:750;cursor:pointer}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #d9e5dc;border-radius:11px;padding:12px;margin:9px 0;cursor:pointer}
+.quiz-option:hover{border-color:#8fc0a5}
+.quiz-option input{accent-color:var(--forest);margin-top:5px;min-width:17px;min-height:17px}
+.progress-rail{height:10px;background:#d9e7dc;border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:#168c5c;width:0%;transition:width .25s}
+.topic-chip{display:inline-flex;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#e8f3ed;color:var(--forest);padding:5px 10px;border-radius:100px}
+.question-box{margin:20px 0 8px}
+.question-box h3{font-size:1.15rem;line-height:1.35}
+.progress-info{display:flex;justify-content:space-between;gap:15px;margin-bottom:7px;font-size:.82rem;color:var(--muted)}
+.footnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px}
+footer{max-width:1150px;margin:0 auto;padding:0 16px 40px;color:#61766a;font-size:.79rem}
+#modal{border:0;border-radius:12px;padding:14px;max-width:min(96vw,1050px);max-height:90vh;box-shadow:0 25px 100px #091a12b0}
+#modal::backdrop{background:#001b13c9}#modal img{max-width:100%;max-height:75vh;object-fit:contain}#modal button{margin-bottom:8px}
+.hidden{display:none!important}
+@media(max-width:760px){.grid2,.grid3,.form-row,.form-row.two{grid-template-columns:1fr}.hero{padding:25px 17px}.nav-inner{padding:7px}.nav-btn{padding:8px 10px}.panel,.exercise{padding:16px}.table-scroll td input{min-width:75px;width:88px!important}th,td{padding:9px 5px}}
+@media print{nav,.hero-tools,.form-actions,.footnav,.quiz-option,.no-print{display:none!important}main{padding:0}.section{display:block!important;break-before:page}.panel{box-shadow:none;border:1px solid #ddd}.hero{color:#111;background:#fff;padding:10px 0}.hero p,.eyebrow{color:#333}body{background:white}button{display:none}}
+
+ 
+/* Curso integrado: misma cabecera que la portada y una unidad con navegación interna */
+.course-top{border-bottom:1px solid #dae7dc;background:#fff}
+.course-top-inner{max-width:1150px;min-height:70px;padding:9px 18px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.course-brand{text-decoration:none;color:#193c2b;display:flex;align-items:center;gap:11px}
+.course-brand img{width:44px;height:44px;object-fit:contain}
+.course-brand strong{display:block;font-size:.83rem;letter-spacing:.02em;line-height:1.2}
+.course-brand small{display:block;color:#60786b;font-size:.69rem;letter-spacing:.10em;text-transform:uppercase;font-weight:800}
+.back-to-course{text-decoration:none;color:#165b43;font-size:.86rem;font-weight:800;padding:10px 12px;border:1px solid #cee0d3;border-radius:9px}
+.back-to-course:hover{background:#eff6ef}
+.hero{padding:25px 20px 23px;background:linear-gradient(115deg,#0d392d,#165b43)}
+.hero::after{width:300px;height:300px}
+.hero h1{font-size:clamp(1.75rem,3.5vw,2.5rem);letter-spacing:-.036em}
+.hero p{font-size:.94rem;max-width:800px;margin-top:7px}
+.hero-tools{margin-top:17px}
+.hero-tools .pill{background:transparent}
+.nav-inner{max-width:1150px}
+main{max-width:1110px}
+@media(max-width:600px){.course-top-inner{padding:9px 15px}.course-brand strong{font-size:.72rem}.course-brand img{width:39px;height:39px}.back-to-course{font-size:.74rem;padding:7px 9px}.hero{padding:23px 16px}.hero h1{font-size:1.85rem}.hero-tools .pill:nth-child(2){display:none}}
+
+
+/* Lecciones del Bloque 1 — componentes pedagógicos añadidos al mismo diseño de navegación */
+html{scroll-padding-top:80px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.eyebrow{color:var(--forest2)}
+.panel h2{margin-bottom:15px}
+.panel h3{margin-top:16px}
+.panel p{margin-bottom:13px}
+.panel p:last-child{margin-bottom:0}
+.panel.lead{border-top:5px solid #179464}
+.panel .lead-text{margin:0 0 18px}
+.panel .lead{font-size:1.11rem;line-height:1.65}
+.g2,.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{border:1px solid #d6e6db;background:#edf5ef;border-radius:12px;padding:17px}
+.tile strong{display:block;font-size:1.04rem;color:#164b37;margin-bottom:4px}
+.tile small{font-size:.85rem;color:var(--muted);display:block}
+.note{background:#e8f4eb;border-left:4px solid #0a794f;border-radius:8px;padding:15px 17px;margin:17px 0}
+.note.warn{background:#fff7e8;border-left-color:#d99a30}
+.demo{background:#f2f8f3;border:1px solid #cde0d0;border-radius:12px;padding:20px;margin:18px 0}
+.controlrow{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.controlrow input[type=range]{width:min(100%,370px);accent-color:#0b744e;flex:1}
+.controlrow label{margin:0}
+.readout{font-size:1.07rem;font-variant-numeric:tabular-nums;font-weight:780;color:var(--forest);background:#fff;border:1px solid #cfe0d3;padding:9px 13px;border-radius:10px}
+.small{color:var(--muted);font-size:.86rem}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px;margin:18px 0}
+.flow .node{flex:1;min-width:110px;background:#f0f6f0;border:1px solid #d6e5d8;border-radius:10px;padding:12px;text-align:center;font-weight:780}
+.flow .arrow{align-self:center;color:var(--forest);font-weight:800}
+.tablewrap{overflow-x:auto;margin:18px 0}
+.tablewrap table{min-width:420px}
+.figure svg{display:block;width:100%;height:auto;max-height:300px}
+.figure{margin:18px 0}
+.tips{padding-left:23px}.tips li{padding-bottom:8px}
+.tipline{font-weight:800;color:var(--forest);margin:15px 0}
+.tag{display:inline-block;padding:4px 10px;border-radius:40px;background:#e4f3e9;color:var(--forest);font-size:.78rem;font-weight:800}
+.btn{border:0;display:inline-flex;align-items:center;justify-content:center;background:var(--forest);color:white;text-decoration:none;padding:11px 15px;border-radius:9px;font-weight:750;cursor:pointer}
+.btn.alt{background:#fff;color:var(--forest);border:1px solid #b8d5c2}
+.quiz .answer{display:block;border:1px solid #d2e2d7;border-radius:10px;background:white;padding:13px;margin:9px 0;cursor:pointer}
+.quiz .answer:has(input:checked){background:#e7f4ea;border-color:#107147}
+.quiz .answer input{accent-color:var(--forest);margin-right:10px;vertical-align:middle}
+.quiz-actions{display:flex;gap:12px;justify-content:space-between;margin-top:19px}
+.quiz-feedback{background:#edf6ee;border-radius:10px;padding:14px;margin-top:16px}
+.quiz-feedback:empty{display:none}
+.progress{height:9px;border-radius:99px;background:#d6e7dc;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:#168c5c;width:0;transition:width .2s}
+.nextbox{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:16px 0}
+.course-crumb{color:#c3e5d0;font-size:.74rem;font-weight:770;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.lesson-nav{position:sticky;top:0}
+.lesson-nav .nav-inner{scrollbar-width:thin}
+.lesson-nav .nav-btn{cursor:pointer}
+.hero .hero-inner{max-width:1110px}
+.hero h1{max-width:750px}
+.hero .hero-tools{margin-top:14px}
+.topic-end{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+.mini-hint{color:var(--muted);font-size:.87rem}
+.panel .section-title{margin:0}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}.flow .arrow{display:none}.controlrow{display:block}.controlrow input[type=range]{width:100%;margin:10px 0}.readout{display:inline-block}}
+@media(max-width:500px){.course-brand img{width:39px;height:39px}.course-top-inner{gap:8px}.back-to-course{white-space:nowrap;padding:8px;font-size:.72rem}.hero h1{font-size:1.85rem}}
+</style>
+<link href="curso-estilos.css" rel="stylesheet"/>
+<style id="escuela-return-style">
+.escuela-return{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eff8f1;border-bottom:1px solid #c8dfd0;padding:7px max(16px,calc((100vw - 1100px)/2));font:700 12px system-ui,sans-serif;color:#345c45}
+.escuela-return a{color:#075b3e;text-decoration:none;border:1px solid #b2d8be;background:#fff;border-radius:6px;padding:5px 9px}
+.escuela-return a:hover{text-decoration:underline}
+@media(max-width:500px){.escuela-return span{display:none}}
+</style>
+</head><body data-chapter="1" data-lesson="01">
+<div class="escuela-return"><a href="../index.html">← Escuela de Regularidad</a><span>01 · Curso básico · 17 temas</span></div>
+<a class="skip" href="#contenido">Ir al contenido del curso</a><div class="course-fixed-top" id="course-fixed-top">
+<div class="course-shell course-brandline">
+<a aria-label="Ir al temario" class="course-brand-link" href="index.html#temario">
+<img alt="" height="43" src="assets/club-astur-classic.png" width="43"/>
+<span><strong>CLUB ASTUR CLASSIC</strong><small>Curso de iniciación</small></span>
+</a>
+<div class="course-head-actions"><a class="course-member-link" href="../socios/index.html">Zona socios</a><a class="course-home-link" href="index.html#temario">Ver temario</a></div>
+</div>
+<div class="course-wayfinding">
+<div class="course-shell course-wayfinding-inner">
+<div aria-label="Ubicación en el curso" class="course-trail" id="course-trail"></div>
+<span aria-live="polite" class="course-loc" id="course-loc">Apartado</span>
+</div>
+<div class="course-progress-track"><div class="course-progress-level" id="course-progress-level"></div></div>
+</div>
+</div>
+<header class="hero"><div class="hero-inner">
+<h1>¿Qué es un rally de regularidad?</h1><p>Un rally para disfrutar de tu coche y ser más preciso que el resto. El coche fantasma, piloto y copiloto, y la categoría sin aparatos.</p></div></header>
+<nav aria-label="Apartados del tema" class="lesson-nav"><div aria-label="Apartados de ¿Qué es un rally de regularidad?" class="nav-inner" role="tablist"><button aria-controls="idea" aria-current="page" aria-selected="true" class="nav-btn" data-tab="idea" id="tab-idea" role="tab" type="button">01 · La idea</button><button aria-controls="fantasma" aria-current="false" aria-selected="false" class="nav-btn" data-tab="fantasma" id="tab-fantasma" role="tab" type="button">02 · Coche fantasma</button><button aria-controls="equipo" aria-current="false" aria-selected="false" class="nav-btn" data-tab="equipo" id="tab-equipo" role="tab" type="button">03 · Piloto y copiloto</button><button aria-controls="coches" aria-current="false" aria-selected="false" class="nav-btn" data-tab="coches" id="tab-coches" role="tab" type="button">04 · Coches y categorías</button></div></nav>
+<main id="contenido"><section aria-labelledby="tab-idea" class="section active" id="idea" role="tabpanel" tabindex="0"><article class="panel lead"><div class="eyebrow">La idea principal</div><h2>No se trata de correr más. Se trata de ser más preciso.</h2>
+<p class="lead">Imagina que vas siguiendo a un <strong>coche fantasma</strong>. Es un coche invisible que recorre exactamente el itinerario y pasa por cada punto a la hora que ha previsto la organización. Tu reto consiste en acompañarlo lo más cerca posible.</p>
+<div class="g2">
+<div class="tile"><strong>Un rally de velocidad</strong><small>El tiempo de completar el recorrido determina el resultado: ir más rápido puede mejorar la clasificación.</small></div>
+<div class="tile"><strong>Un rally de regularidad</strong><small>Cumples distancias, velocidades medias e itinerario. Llegar demasiado pronto también puede penalizar.</small></div>
+</div>
+<div class="note"><strong>¿Cuál es el primer secreto?</strong> Saber dónde estás. Si no interpretas bien las viñetas, es difícil mantener el tiempo correcto. Por eso el curso da mucha importancia a la navegación.</div><div class="course-definitions">
+<h3>Dos palabras que encontrarás durante el curso</h3>
+<p><strong>Rutómetro o roadbook:</strong> el cuaderno de indicaciones que te dice qué camino seguir, cruce a cruce.</p>
+<p><strong>Velocidad media:</strong> el ritmo de referencia que establece la organización para recorrer una distancia en un tiempo determinado; no es una orden de superar límites de circulación.</p>
+<p class="course-mini">Primero comprenderemos el recorrido. Más adelante veremos los documentos, los tiempos y los cálculos.</p>
+</div></article></section><section aria-labelledby="tab-fantasma" class="section" id="fantasma" role="tabpanel" tabindex="0"><article class="panel"><div class="eyebrow">Pruébalo tú</div><h2>¿Dónde va tu coche fantasma?</h2><p>Imagina un punto del recorrido en el que la hora ideal de paso es <strong>01:00</strong> desde el inicio del tramo. Mueve el control y observa la diferencia.</p>
+<div class="demo"><h3>Tu paso por el punto</h3><div class="controlrow"><label for="ghostTime">Tiempo transcurrido:</label><input id="ghostTime" max="65" min="55" step="1" type="range" value="60"/><div aria-live="polite" class="readout" id="ghostReadout">01:00 · A tiempo</div></div>
+<p class="small" style="margin:12px 0 0">El ejemplo solo muestra la diferencia de tiempo; la penalización concreta depende del reglamento de cada rally.</p></div>
+<p>Si llegas antes de tiempo, vas adelantado. Si llegas después, vas retrasado. <strong>El objetivo es acercarte al tiempo ideal</strong>, no aumentar la velocidad sin criterio.</p></article></section><section aria-labelledby="tab-equipo" class="section" id="equipo" role="tabpanel" tabindex="0"><article class="panel">
+<div class="eyebrow">Piloto y copiloto · funciones dentro del coche</div>
+<h2>Dos personas, un solo equipo</h2>
+<p class="lead">En regularidad no basta con conducir ni basta con hacer cuentas. <strong>El piloto lleva el coche; el copiloto guía el recorrido y controla las referencias de tiempo.</strong> Los dos trabajan juntos para seguir el camino correcto en el momento previsto.</p>
+<div class="g2">
+<div class="tile"><strong>El piloto · conducir</strong><small>Presta atención a la carretera y al tráfico, conduce con seguridad, vigila la velocidad y la lectura del odómetro original, y adapta su conducción a las indicaciones del copiloto sin superar los límites ni asumir riesgos.</small></div>
+<div class="tile"><strong>El copiloto · navegar y regular</strong><small>Prepara el rutómetro y las referencias del coche, anticipa los cruces, comprueba el horario y el cronómetro, sigue las tablas y comunica al piloto qué maniobra viene y dónde debería estar respecto al «coche fantasma».</small></div>
+</div>
+<div class="note"><strong>Así se comunican:</strong> «Dentro de 300 metros, derecha, dirección al pueblo. Vamos unos dos segundos retrasados». El piloto confirma la indicación y decide cómo afrontar la maniobra con seguridad. No es necesario recitar toda la tabla: hay que dar información clara y a tiempo.</div>
+<p><strong>La confianza es fundamental.</strong> Si algo sale mal, se revisa entre los dos sin reproches. En vuestro primer rally importa más entenderos bien, no perderos y disfrutar que perseguir una precisión perfecta.</p>
+</article></section><section aria-labelledby="tab-coches" class="section" id="coches" role="tabpanel" tabindex="0"><article class="panel"><div class="eyebrow">Coches y modalidades</div><h2>Disfrutar de un clásico en carreteras de rally</h2>
+<p>En Astur Classic queremos acercar esta experiencia a aficionados con coches clásicos, especialmente vehículos de <strong>más de 30 años</strong>, coches con historia en los rallies y modelos con los que apetece disfrutar de las carreteras asturianas. La admisión y la forma de calcular la antigüedad dependen de las reglas de cada prueba.</p>
+<div class="g2">
+<div class="tile"><strong>Sin aparatos</strong><small>La modalidad recomendada para iniciarse. El odómetro original, un reloj/cronómetro dual permitido, papel y bolígrafo son suficientes para aprender lo esencial.</small></div>
+<div class="tile"><strong>Con aparatos</strong><small>Permite instrumentación de regularidad según el reglamento. Puede facilitar cálculos y referencias, pero no sustituye aprender a navegar y comprender los tiempos.</small></div>
+</div>
+<div class="note"><strong>Idea para recordar:</strong> este curso se centra en INICIACIÓN sin aparatos. El material autorizado siempre se comprueba en el reglamento particular.</div></article></section></main><div aria-label="Continuar el curso" class="course-bottom-nav" role="navigation">
+<div class="course-shell">
+<div class="course-bottom-caption"><span id="course-bottom-where">Tu recorrido</span><span id="course-bottom-num">1 / 4</span></div>
+<div class="course-bottom-buttons">
+<a class="course-prev" href="index.html#temario" id="course-prev">← Anterior</a>
+<a class="course-index" href="index.html#temario">Temario</a>
+<a class="course-next" href="index.html#temario" id="course-next">Siguiente →</a>
+</div>
+</div>
+</div>
+<footer>Club Astur Classic · Curso de iniciación a los rallies de regularidad · </footer>
+<script>(()=>{
+"use strict";
+const $=(id)=>document.getElementById(id), bkey="astur-bloque1-quiz-v1", pkey="astur-bloque1-vistas-v1";
+const rawBank=[{"id":"b1q01","topic":"Objetivo","q":"¿Qué diferencia fundamental tiene un rally de regularidad respecto a uno de velocidad?","a":["Gana quien recorre el tramo en menos tiempo.","Se busca pasar por cada punto en el tiempo previsto.","Se puntúa únicamente la antigüedad del coche."],"c":1,"e":"La precisión respecto al itinerario y los tiempos establecidos es la base de la regularidad."},{"id":"b1q02","topic":"Coche fantasma","q":"¿Qué representa el coche fantasma en la explicación del curso?","a":["El recorrido y el horario ideales que debes seguir.","Un vehículo de seguridad que va delante.","El coche que ocupa el primer puesto."],"c":0,"e":"Es una imagen para imaginar dónde deberías estar en cada momento según las referencias de la organización."},{"id":"b1q03","topic":"Navegación","q":"¿Por qué damos tanta importancia al rutómetro?","a":["Porque elimina las penalizaciones de tiempo.","Porque indica qué ruta seguir y ayuda a saber dónde estamos.","Porque sustituye el reloj del copiloto."],"c":1,"e":"Identificar correctamente el recorrido es necesario para poder mantener una regularidad útil."},{"id":"b1q04","topic":"Equipo","q":"¿Qué tarea es característica del copiloto en iniciación?","a":["Leer viñetas, anticipar cruces y comparar referencias de tiempo.","Conducir y decidir la velocidad en cada curva.","Reparar el odómetro mientras el coche circula."],"c":0,"e":"La navegación y el seguimiento de referencias recaen principalmente en el copiloto, coordinado con el piloto."},{"id":"b1q05","topic":"Categorías","q":"¿Dónde se comprueba qué edad y características debe tener el vehículo para poder participar?","a":["En el reglamento de la prueba.","En la tabla de regularidad.","En el número de dorsal."],"c":0,"e":"La admisión y las categorías se establecen en las normas aplicables a cada rally."},{"id":"b1q06","topic":"Sin aparatos","q":"¿Qué conjunto corresponde al enfoque de iniciación sin aparatos del curso?","a":["Un ordenador de regularidad y una sonda de ruedas.","Odómetro original, reloj/cronómetro dual permitido y material de escritura.","Únicamente un navegador GPS con ruta automática."],"c":1,"e":"La iniciación del curso se centra en el odómetro del coche, un reloj dual permitido y papel, siempre según reglamento."},{"id":"b1q07","topic":"Enlaces","q":"¿Cuál es la función principal de un tramo de enlace?","a":["Desplazarte al siguiente punto siguiendo itinerario y horarios.","Sumar puntos por cada curva tomada.","Correr a la media de regularidad aunque no exista un TC."],"c":0,"e":"En los enlaces seguimos el rutómetro y las instrucciones de horario, respetando la circulación."},{"id":"b1q08","topic":"Control secreto","q":"En una prueba que utiliza cronometraje por GPS, ¿por qué un control puede ser secreto?","a":["Porque siempre coincide con un radar visible.","Porque el equipo no conoce de antemano su posición exacta.","Porque el organizador nunca lo registra."],"c":1,"e":"El organizador elige ubicaciones que los participantes pueden desconocer; su eventual publicación posterior depende de la prueba."},{"id":"b1q09","topic":"Lista de inscritos","q":"En un rally, un equipo sale a las 09:43:00 y el siguiente a las 09:43:30. ¿Cuánto tiempo separa las dos salidas?","a":["15 segundos.","30 segundos.","1 minuto."],"c":1,"e":"Entre 09:43:00 y 09:43:30 hay exactamente 30 segundos."},{"id":"b1q10","topic":"Carnet horario","q":"En un ejemplo, la salida del TC1 es a las 09:43:00 y se conceden 19 minutos hasta TC2. ¿Qué hora teórica resulta?","a":["09:59:00.","10:02:00.","10:19:00."],"c":1,"e":"09:43 más 19 minutos son las 10:02:00."},{"id":"b1q11","topic":"Penalizaciones","q":"En este curso, 1 segundo de diferencia equivale a 1 punto. Un equipo pasa 1 s antes en un control y 2 s después en otro. ¿Cuántos puntos suma?","a":["1 punto.","2 puntos.","3 puntos."],"c":2,"e":"Los errores no se compensan: 1 + 2 = 3 segundos de diferencia y, en este ejercicio, 3 puntos."},{"id":"b1q12","topic":"Reglamento","q":"¿Qué debes consultar para saber si una prueba cronometra al segundo o a la décima?","a":["El reglamento de la prueba.","El año de fabricación del coche.","El número de controles del año pasado."],"c":0,"e":"La precisión de cronometraje y las penalizaciones dependen de las condiciones de cada evento."}];
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function write(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+const lesson=document.body.dataset.lesson;
+let views=read(pkey,{});views[lesson]=true;write(pkey,views);
+try{localStorage.setItem("astur-curso-last-page-v1",JSON.stringify({url:location.pathname.split("/").pop()+location.hash,at:Date.now()}))}catch(e){}
+function fmt(t){const m=Math.floor(t/60),sec=String(t%60).padStart(2,"0");return String(m).padStart(2,"0")+":"+sec}
+const ghost=$("ghostTime");
+if(ghost) {
+ const draw=()=>{
+ const s=Number(ghost.value),delta=s-60;
+ $("ghostReadout").textContent=fmt(s)+" · "+(delta===0?"A tiempo":delta<0?Math.abs(delta)+" s antes":delta+" s después");
+ };
+ ghost.addEventListener("input",draw);draw();
+}
+const err1=$("err1");
+if(err1){
+ const score=()=>{const vals=[1,2,3].map(i=>Number(($("err"+i)?.value||"0").replace(",",".")));
+ const points=Math.round(vals.reduce((s,v)=>s+Math.abs(v),0)*10);
+ $("scoreResult").textContent=Number.isFinite(points)?points+" puntos en el ejemplo":"Revisa las cifras introducidas";
+ };
+ [1,2,3].forEach(i=>$("err"+i).addEventListener("input",score));score();
+}
+const area=$("quizArea");
+if(!area)return;
+let data=read(bkey,{stats:{},active:null,score:null});
+function save(){write(bkey,data)}
+function shuffle(a){const c=[...a];for(let i=c.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c}
+const get=(id)=>rawBank.find(q=>q.id===id);
+function stats(){
+ const visited=rawBank.filter(q=>(data.stats[q.id]?.n||0)>0).length,missed=rawBank.filter(q=>(data.stats[q.id]?.missed||0)>0).length;
+ $("quizStats").textContent="Preguntas vistas: "+visited+"/12 · Para repasar: "+missed+(data.score!==null?" · Último resultado: "+data.score+"/5":"");
+ $("missedTest").disabled=missed===0;
+}
+function newTest(missedOnly){
+ const unseen=shuffle(rawBank.filter(q=>!data.stats[q.id]?.n));
+ const missed=shuffle(rawBank.filter(q=>(data.stats[q.id]?.missed||0)>0));
+ const seen=shuffle(rawBank.filter(q=>data.stats[q.id]?.n));
+ let chosen=[];
+ function add(arr,max){for(const q of arr){if(chosen.length>=5||max<=0)break;if(!chosen.includes(q.id)){chosen.push(q.id);max--}}}
+ if(missedOnly)add(missed,5);else{add(unseen,3);add(missed,2);add(unseen,5);add(seen,5)}
+ if(!chosen.length)return;
+ data.active={ids:chosen,idx:0,answers:{},done:false};save();render();
+}
+function render(){
+ stats();
+ const a=data.active;
+ if(!a){$("quizBar").style.width="0";area.innerHTML='<p class="muted">Pulsa «Nuevo test» para responder cinco preguntas, sin necesidad de registrarte.</p>';return}
+ if(a.done){
+  const selected=a.ids.map(get);
+  area.innerHTML='<h3>Resultado: '+data.score+'/'+a.ids.length+' respuestas correctas</h3><p>La precisión mejora con práctica. Revisa las soluciones de las preguntas que has contestado:</p>'+
+   selected.map((q,i)=>{let answer=a.answers[q.id];return '<details style="padding:11px 0;border-bottom:1px solid #dfebdf"><summary style="cursor:pointer;font-weight:700">'+(answer===q.c?"✓ ":"↻ ")+(i+1)+'. '+q.q+'</summary><p><strong>Respuesta correcta:</strong> '+q.a[q.c]+'</p><p>'+q.e+'</p></details>'}).join('')+
+   '<div style="margin-top:19px"><button class="btn" id="doAnother">Hacer otro test</button></div>';
+  $("quizBar").style.width="100%";$("doAnother").addEventListener("click",()=>newTest(false));return;
+ }
+ const q=get(a.ids[a.idx]),val=a.answers[q.id],isLast=a.idx===a.ids.length-1;
+ $("quizBar").style.width=((a.idx+1)/a.ids.length*100)+"%";
+ area.innerHTML='<div class="small">Pregunta '+(a.idx+1)+' de '+a.ids.length+' · '+q.topic+'</div><h3 style="margin:12px 0">'+q.q+'</h3>'+
+ q.a.map((v,i)=>'<label class="answer"><input type="radio" name="answer" value="'+i+'" '+(val===i?"checked":"")+'><span>'+v+'</span></label>').join('')+
+ '<div class="quiz-actions"><button class="btn alt" id="back" '+(a.idx===0?"disabled":"")+'>← Anterior</button><button class="btn" id="next" '+(val===undefined?"disabled":"")+'>'+(isLast?"Corregir respuestas":"Siguiente →")+'</button></div>';
+ area.querySelectorAll('input[name="answer"]').forEach(input=>input.addEventListener("change",()=>{a.answers[q.id]=Number(input.value);save();render()}));
+ $("back").addEventListener("click",()=>{if(a.idx>0){a.idx--;save();render()}});
+ $("next").addEventListener("click",()=>{
+ if(a.answers[q.id]===undefined)return;
+ if(!isLast){a.idx++;save();render();return}
+ a.done=true;data.score=0;
+ a.ids.forEach(id=>{
+   const item=get(id),correct=a.answers[id]===item.c;
+   if(correct)data.score++;
+   let st=data.stats[id]||{n:0,missed:0};
+   st.n++;
+   if(correct)st.missed=0;else st.missed++;
+   data.stats[id]=st;
+ });
+ save();render();
+ });
+}
+$("newTest").addEventListener("click",()=>newTest(false));
+$("missedTest").addEventListener("click",()=>newTest(true));
+render();
+})();
+</script>
+<script>
+(()=>{
+"use strict";
+const tabs=[...document.querySelectorAll('.lesson-nav .nav-btn')];
+const sections=[...document.querySelectorAll('main > .section')];
+const known=new Set(sections.map(s=>s.id));
+function show(id,scroll=false){
+ if(!known.has(id))id=sections[0].id;
+ for(const s of sections){const active=s.id===id;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active));}
+ for(const b of tabs){const active=b.dataset.tab===id;b.setAttribute('aria-selected',String(active));b.setAttribute('aria-current',active?'page':'false');b.tabIndex=active?0:-1;}
+ try{localStorage.setItem('astur-curso-last-page-v1',JSON.stringify({url:location.pathname.split('/').pop()+'#'+id,at:Date.now()}));}catch(e){}
+ if(scroll){history.replaceState(null,'','#'+id);document.querySelector('.lesson-nav').scrollIntoView({behavior:'smooth',block:'start'});}
+}
+tabs.forEach((b,i)=>{
+ b.addEventListener('click',()=>show(b.dataset.tab,true));
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();show(tabs[n].dataset.tab,true);}});
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const manifest={"1":{"number":1,"title":"¿Qué es un rally de regularidad?","url":"tema-01-que-es-la-regularidad.html","block":1,"blockName":"Descubrir la regularidad"},"2":{"number":2,"title":"¿Cómo transcurre un rally?","url":"tema-02-como-funciona-un-rally.html","block":1,"blockName":"Descubrir la regularidad"},"3":{"number":3,"title":"¿Cómo se puntúa y quién gana?","url":"tema-03-como-se-puntua.html","block":1,"blockName":"Descubrir la regularidad"},"4":{"number":4,"title":"Inscripción, categoría y reglamento","url":"tema-04-inscripcion-reglamento.html","block":2,"blockName":"Preparar el rally"},"5":{"number":5,"title":"Preparar el coche y el equipo","url":"tema-05-preparar-coche-equipo.html","block":2,"blockName":"Preparar el rally"},"6":{"number":6,"title":"Calibrar nuestro coche","url":"tema-06-calibracion.html","block":2,"blockName":"Preparar el rally"},"7":{"number":7,"title":"Tipos de tramos y tablas de ayuda","url":"tema-07-para-que-sirve-tabla.html","block":2,"blockName":"Preparar el rally"},"8":{"number":8,"title":"La mañana del rally","url":"tema-08-llegada-documentacion.html","block":3,"blockName":"El día del rally"},"9":{"number":9,"title":"Leer el roadbook y sus viñetas","url":"tema-09-rutometro.html","block":3,"blockName":"El día del rally"},"10":{"number":10,"title":"Preparar las distancias de los cruces","url":"tema-10-preparar-vinetas.html","block":3,"blockName":"El día del rally"},"11":{"number":11,"title":"Carnet horario y hora oficial","url":"tema-11-carnet-horario.html","block":3,"blockName":"El día del rally"},"12":{"number":12,"title":"Enlaces y controles horarios","url":"tema-12-enlaces-controles.html","block":4,"blockName":"Dentro del coche"},"13":{"number":13,"title":"La salida de un tramo","url":"tema-13-salida-tramo.html","block":4,"blockName":"Dentro del coche"},"14":{"number":14,"title":"Seguir los tiempos durante un tramo","url":"tema-14-seguir-una-tabla.html","block":4,"blockName":"Dentro del coche"},"15":{"number":15,"title":"Cuando algo no encaja","url":"tema-15-navegar-sin-agobios.html","block":4,"blockName":"Dentro del coche"},"16":{"number":16,"title":"Terminar, comentar y aprender","url":"tema-16-meta-resultados.html","block":5,"blockName":"La meta y el aprendizaje"},"17":{"number":17,"title":"Simula tu primer rally completo","url":"tema-17-simulacion-primer-rally.html","block":5,"blockName":"La meta y el aprendizaje"}};
+const num=Number(document.body.dataset.chapter);
+const chapter=manifest[num];
+if(!chapter)return;
+const sections=[...document.querySelectorAll('main#contenido > .section')];
+const ids=sections.map(s=>s.id);
+const nav=document.querySelector('nav.lesson-nav');
+const sticky=document.getElementById('course-fixed-top');
+const get=id=>document.getElementById(id);
+const idx=()=>Math.max(0,ids.indexOf(decodeURIComponent(location.hash.substring(1))));
+function measure(){document.documentElement.style.setProperty('--course-stick-height',(sticky?sticky.offsetHeight:126)+'px')}
+function current(){return sections.find(s=>s.classList.contains('active'))||sections[idx()]||sections[0]}
+function label(id){
+ const b=[...document.querySelectorAll('nav.lesson-nav .nav-btn')].find(el=>(el.dataset.tab||el.dataset.go)===id);
+ return b?.textContent.trim().replace(/^\d{2}\s*·\s*/,'')||id;
+}
+function save(id){
+ try{
+  let v=JSON.parse(localStorage.getItem('astur-curso-vistas-v2')||'{}');
+  v[String(num)]={section:id,visitedAt:Date.now()};
+  localStorage.setItem('astur-curso-vistas-v2',JSON.stringify(v));
+  localStorage.setItem('astur-curso-last-page-v1',JSON.stringify({url:chapter.url+'#'+id,at:Date.now()}));
+ }catch(e){}
+}
+function show(id,fromLink){
+ if(!ids.includes(id))id=ids[0];
+ if(document.body.dataset.split==="true"){
+  sections.forEach(s=>{let active=s.id===id;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active));});
+  document.querySelectorAll('.lesson-nav .nav-btn').forEach(b=>{
+   let active=(b.dataset.tab||b.dataset.go)===id;
+   b.setAttribute('aria-selected',String(active));b.setAttribute('aria-current',active?'page':'false');
+   b.tabIndex=active?0:-1;
+  });
+ }else if(fromLink){
+  const target=[...document.querySelectorAll('.lesson-nav .nav-btn')].find(b=>(b.dataset.tab||b.dataset.go)===id);
+  // Las páginas originales conservan sus scripts para las actividades y el cambio de apartados
+  if(target && !document.querySelector('#'+CSS.escape(id))?.classList.contains('active'))target.click();
+ }
+ update(id);save(id);
+}
+function position(){
+ const i=current();
+ if(i)return i.id;
+ return ids[0];
+}
+function update(force){
+ const id=ids.includes(force)?force:position(),i=ids.indexOf(id);
+ const t=get('course-trail');
+ if(t){
+  t.replaceChildren();
+  const addLink=(name,url)=>{const a=document.createElement('a');a.textContent=name;a.href=url;t.append(a)};
+  const sep=()=>{const s=document.createElement('span');s.textContent='›';s.className='sep';t.append(s)};
+  addLink('Curso','index.html#temario');sep();
+  addLink('Bloque '+chapter.block,'index.html#bloque-'+chapter.block);sep();
+  const span=document.createElement('span');span.className='current';span.textContent='Tema '+num+' de 17';t.append(span);
+ }
+ if(get('course-loc'))get('course-loc').textContent=(i+1)+'/'+ids.length+' · '+label(id);
+ if(get('course-progress-level'))get('course-progress-level').style.width=((num-1+(i+1)/ids.length)/17*100)+'%';
+ if(get('course-bottom-where'))get('course-bottom-where').textContent='Tema '+num+' · '+label(id);
+ if(get('course-bottom-num'))get('course-bottom-num').textContent='Apartado '+(i+1)+' de '+ids.length;
+ const prev=get('course-prev'),next=get('course-next');
+ if(prev){
+  if(i>0){prev.href='#'+ids[i-1];prev.textContent='← Apartado anterior'}
+  else if(num>1){prev.href=manifest[num-1].url;prev.textContent='← Tema '+(num-1)}
+  else {prev.href='index.html#temario';prev.textContent='← Temario'}
+ }
+ if(next){
+  if(i<ids.length-1){next.href='#'+ids[i+1];next.textContent='Siguiente apartado →'}
+  else if(num<17){next.href=manifest[num+1].url;next.textContent='Tema '+(num+1)+' →'}
+  else {next.href='index.html#progreso';next.textContent='Volver al curso →'}
+ }
+ measure();
+}
+document.querySelectorAll('.lesson-nav .nav-btn').forEach(b=>{
+ b.addEventListener('click',()=>{
+   const id=b.dataset.tab||b.dataset.go;
+   if(!ids.includes(id))return;
+   if(document.body.dataset.split==="true")history.replaceState(null,'','#'+id);
+   queueMicrotask(()=>{show(id,false);measure()});
+ });
+});
+document.querySelectorAll('#course-prev, #course-next').forEach(a=>{
+ a.addEventListener('click',ev=>{
+  const href=a.getAttribute('href')||'';
+  if(href.startsWith('#')&&ids.includes(href.slice(1))){
+   ev.preventDefault();
+   const id=href.slice(1);
+   const tab=[...document.querySelectorAll('.lesson-nav .nav-btn')].find(b=>(b.dataset.tab||b.dataset.go)===id);
+   if(tab)tab.click();
+   if(document.body.dataset.split==='true')show(id,false);
+   history.replaceState(null,'','#'+id);
+   const target=nav||document.getElementById('contenido');
+   if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+   update(id);
+  }
+ });
+});
+window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.substring(1));if(ids.includes(id))show(id,true)});
+if(document.body.dataset.split==='true'){
+ document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{
+  const d=get('modal'),img=get('modalImg'),orig=b.querySelector('img');
+  if(!d||!img||!orig)return;
+  img.src=orig.src;img.alt=orig.alt||'Documento ampliado';d.showModal?.();
+ }));
+ get('closeModal')?.addEventListener('click',()=>get('modal')?.close());
+ get('modal')?.addEventListener('click',e=>{if(e.target.id==='modal')get('modal').close()});
+}
+measure();
+if(window.ResizeObserver&&sticky)new ResizeObserver(measure).observe(sticky);
+window.addEventListener('resize',measure);
+let start=decodeURIComponent(location.hash.slice(1));
+if(!ids.includes(start))start=position();
+show(start,true);
+})();
+</script></body></html>
